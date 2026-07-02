@@ -1,322 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
+<head>
+	<title>YouTube & Streams | Ekdant Studio</title>
+	<meta charset="UTF-8">
+	<meta name="description" content="Watch YouTube streams, gameplay videos, and reviews of Ekdant Studio Android apps and games. Media resources for content creators.">
+	<meta name="keywords" content="ekdant studio youtube, game streams, media key request, youtuber gameplay">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<!-- Favicon -->   
+	<link href="img/favicon.ico" rel="shortcut icon"/>
 
-  <head>
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<!-- Stylesheets -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link rel="stylesheet" href="css/font-awesome.min.css"/>
+	<link rel="stylesheet" href="css/owl.carousel.css"/>
+	<link rel="stylesheet" href="css/style.css"/>
+	<link rel="stylesheet" href="css/animate.css"/>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <title>Ekdant Studio - Devlogs & Teasers</title>
-
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-
-    <!-- Additional CSS Files -->
-    <link rel="stylesheet" href="assets/css/fontawesome.css">
-    <link rel="stylesheet" href="assets/css/templatemo-cyborg-gaming.css">
-    <link rel="stylesheet" href="assets/css/owl.css">
-    <link rel="stylesheet" href="assets/css/animate.css">
-    <link rel="stylesheet"href="https://unpkg.com/swiper@7/swiper-bundle.min.css"/>
-<!--
-
-TemplateMo 579 Cyborg Gaming
-
-https://templatemo.com/tm-579-cyborg-gaming
-
--->
-  </head>
-
+</head>
 <body>
+	<!-- Page Preloder -->
+	<div id="preloder">
+		<div class="loader"></div>
+	</div>
 
-  <!-- ***** Preloader Start ***** -->
-  <div id="js-preloader" class="js-preloader">
-    <div class="preloader-inner">
-      <span class="dot"></span>
-      <div class="dots">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
-    </div>
-  </div>
-  <!-- ***** Preloader End ***** -->
-
-  <!-- ***** Header Area Start ***** -->
-  <header class="header-area header-sticky">
-    <div class="container">
-        <div class="row">
-            <div class="col-12">
-                <nav class="main-nav">
-                    <!-- ***** Logo Start ***** -->
-                    <a href="index.html" class="logo" style="text-decoration: none; display: flex; align-items: center; min-height: 80px;">
-                        <span style="font-size: 20px; font-weight: 800; color: #fff; letter-spacing: 1px;">EKDANT <span style="color: #FFC107;">STUDIO</span></span>
-                    </a>
-                    <!-- ***** Logo End ***** -->
-                    <!-- ***** Search End ***** -->
-                    <div class="search-input">
-                      <form id="search" action="#">
-                        <input type="text" placeholder="Search games..." id='searchText' name="searchKeyword" />
-                        <i class="fa fa-search"></i>
-                      </form>
-                    </div>
-                    <!-- ***** Search End ***** -->
-                    <!-- ***** Menu Start ***** -->
-                    <ul class="nav">
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="browse.html">Games</a></li>
-                        <li><a href="details.html">Flagship</a></li>
-                        <li><a href="streams.html" class="active">Devlogs</a></li>
-                        <li><a href="profile.html">About Studio</a></li>
-                    </ul>   
-                    <a class='menu-trigger'>
-                        <span>Menu</span>
-                    </a>
-                    <!-- ***** Menu End ***** -->
-                </nav>
-            </div>
-        </div>
-    </div>
-  </header>
-  <!-- ***** Header Area End ***** -->
-
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-12">
-        <div class="page-content">
-
-          <!-- ***** Featured Trailers Start ***** -->
-          <div class="row">
-            <div class="col-lg-8">
-              <div class="featured-games header-text">
-                <div class="heading-section">
-                  <h4><em>Latest</em> Trailers</h4>
-                </div>
-                <div class="owl-features owl-carousel">
-                  <div class="item">
-                    <div class="thumb">
-                      <img src="assets/images/featured-01.jpg" alt="">
-                      <div class="hover-effect">
-                        <h6>25K Views</h6>
-                      </div>
-                    </div>
-                    <h4>Vighnaharta<br><span>Action RPG</span></h4>
-                    <ul>
-                      <li><i class="fa fa-star" style="color: #FFC107;"></i> 4.9</li>
-                      <li><i class="fa fa-play" style="color: #FF8F00;"></i> Watch</li>
-                    </ul>
-                  </div>
-                  <div class="item">
-                    <div class="thumb">
-                      <img src="assets/images/featured-02.jpg" alt="">
-                      <div class="hover-effect">
-                        <h6>12K Views</h6>
-                      </div>
-                    </div>
-                    <h4>Indi Kart<br><span>Arcade Racing</span></h4>
-                    <ul>
-                      <li><i class="fa fa-star" style="color: #FFC107;"></i> 4.8</li>
-                      <li><i class="fa fa-play" style="color: #FF8F00;"></i> Watch</li>
-                    </ul>
-                  </div>
-                  <div class="item">
-                    <div class="thumb">
-                      <img src="assets/images/featured-03.jpg" alt="">
-                      <div class="hover-effect">
-                        <h6>45K Views</h6>
-                      </div>
-                    </div>
-                    <h4>Ludo Quest<br><span>Royal Board</span></h4>
-                    <ul>
-                      <li><i class="fa fa-star" style="color: #FFC107;"></i> 4.7</li>
-                      <li><i class="fa fa-play" style="color: #FF8F00;"></i> Watch</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="col-lg-4">
-              <div class="top-streamers">
-                <div class="heading-section">
-                  <h4><em>Creative</em> Team</h4>
-                </div>
-                <ul>
-                  <li>
-                    <span>01</span>
-                    <img src="assets/images/avatar-01.jpg" alt="" style="max-width: 46px; border-radius: 50%; margin-right: 15px;">
-                    <h6><i class="fa fa-check"></i> G. Dev (Lead Designer)</h6>
-                  </li>
-                  <li>
-                    <span>02</span>
-                    <img src="assets/images/avatar-02.jpg" alt="" style="max-width: 46px; border-radius: 50%; margin-right: 15px;">
-                    <h6><i class="fa fa-check"></i> A. Kumar (Tech Lead)</h6>
-                  </li>
-                  <li>
-                    <span>03</span>
-                    <img src="assets/images/avatar-03.jpg" alt="" style="max-width: 46px; border-radius: 50%; margin-right: 15px;">
-                    <h6><i class="fa fa-check"></i> S. Sen (Lead Artist)</h6>
-                  </li>
-                  <li>
-                    <span>04</span>
-                    <img src="assets/images/avatar-04.jpg" alt="" style="max-width: 46px; border-radius: 50%; margin-right: 15px;">
-                    <h6><i class="fa fa-check"></i> R. Sharma (Operations)</h6>
-                  </li>
-                  <li>
-                    <span>05</span>
-                    <img src="assets/images/avatar-01.jpg" alt="" style="max-width: 46px; border-radius: 50%; margin-right: 15px;">
-                    <h6><i class="fa fa-check"></i> M. Joshi (Audio Dev)</h6>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-          <!-- ***** Featured Trailers End ***** -->
-
-          <!-- ***** Live Stream Start ***** -->
-          <!-- ***** Devlogs Start ***** -->
-          <div class="live-stream">
-            <div class="col-lg-12">
-              <div class="heading-section">
-                <h4><em>Devlogs &</em> News Updates</h4>
-              </div>
-            </div>
-            <div class="row">
-              <div class="col-lg-3 col-sm-6">
-                <div class="item">
-                  <div class="thumb">
-                    <img src="assets/images/stream-05.jpg" alt="">
-                    <div class="hover-effect">
-                      <div class="content">
-                        <div class="live">
-                          <a href="#">Devlog</a>
-                        </div>
-                        <ul>
-                          <li><i class="fa fa-calendar"></i> June 2026</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="down-content">
-                    <div class="avatar">
-                      <img src="assets/images/avatar-01.jpg" alt="" style="max-width: 46px; border-radius: 50%; float: left;">
-                    </div>
-                    <span><i class="fa fa-check"></i> Vighnaharta</span>
-                    <h4>Devlog #1: Creating Ancient Worlds</h4>
-                  </div> 
-                </div>
-              </div>
-              <div class="col-lg-3 col-sm-6">
-                <div class="item">
-                  <div class="thumb">
-                    <img src="assets/images/stream-06.jpg" alt="">
-                    <div class="hover-effect">
-                      <div class="content">
-                        <div class="live">
-                          <a href="#">Art Diary</a>
-                        </div>
-                        <ul>
-                          <li><i class="fa fa-calendar"></i> May 2026</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="down-content">
-                    <div class="avatar">
-                      <img src="assets/images/avatar-02.jpg" alt="" style="max-width: 46px; border-radius: 50%; float: left;">
-                    </div>
-                    <span><i class="fa fa-check"></i> Vighnaharta</span>
-                    <h4>Devlog #2: Character Styling & Rigging</h4>
-                  </div> 
-                </div>
-              </div>
-              <div class="col-lg-3 col-sm-6">
-                <div class="item">
-                  <div class="thumb">
-                    <img src="assets/images/stream-07.jpg" alt="">
-                    <div class="hover-effect">
-                      <div class="content">
-                        <div class="live">
-                          <a href="#">Physics</a>
-                        </div>
-                        <ul>
-                          <li><i class="fa fa-calendar"></i> April 2026</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="down-content">
-                    <div class="avatar">
-                      <img src="assets/images/avatar-03.jpg" alt="" style="max-width: 46px; border-radius: 50%; float: left;">
-                    </div>
-                    <span><i class="fa fa-check"></i> Indi Kart</span>
-                    <h4>Design Diary: Real-Time Mobile Physics</h4>
-                  </div> 
-                </div>
-              </div>
-              <div class="col-lg-3 col-sm-6">
-                <div class="item">
-                  <div class="thumb">
-                    <img src="assets/images/stream-08.jpg" alt="">
-                    <div class="hover-effect">
-                      <div class="content">
-                        <div class="live">
-                          <a href="#">Update</a>
-                        </div>
-                        <ul>
-                          <li><i class="fa fa-calendar"></i> March 2026</li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="down-content">
-                    <div class="avatar">
-                      <img src="assets/images/avatar-04.jpg" alt="" style="max-width: 46px; border-radius: 50%; float: left;">
-                    </div>
-                    <span><i class="fa fa-check"></i> Ludo Quest</span>
-                    <h4>Ludo Quest: Balances & Tournament System</h4>
-                  </div> 
-                </div>
-              </div>
-              <div class="col-lg-12">
-                <div class="main-button">
-                  <a href="#">Explore More Devlogs</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- ***** Devlogs End ***** -->
-          <!-- ***** Live Stream End ***** -->
-
-        </div>
-      </div>
-    </div>
-  </div>
-  
-  <footer>
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-12">
-          <p>Copyright © 2026 <a href="index.html">Ekdant Studio</a>. All rights reserved.</p>
-        </div>
-      </div>
-    </div>
-  </footer>
+	<!-- Header section -->
+	<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
+		<div class="container py-2">
+			<!-- logo -->
+			<a class="site-logo navbar-brand d-flex align-items-center" href="index.html">
+				<span style="font-weight: 800; font-size: 24px; color: #ffb320; letter-spacing: 1px;">EKDANT STUDIO</span>
+			</a>
+			<!-- responsive toggler -->
+			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+				<span class="fa fa-bars text-white fs-3"></span>
+			</button>
+			<!-- site menu -->
+			<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
+				<ul class="navbar-nav align-items-center">
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="index.html">Home</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="review.html">Apps & Games</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium active" href="streams.html">YouTube & Streams</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
+				</ul>
+				<div class="ms-lg-4 my-2 my-lg-0">
+					<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">
+						<i class="fa fa-comments me-2"></i>Discord
+					</a>
+				</div>
+			</div>
+		</div>
+	</header>
+	<!-- Header section end -->
 
 
-  <!-- Scripts -->
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+	<!-- Announcements section -->
+	<div class="latest-news-section">
+		<div class="ln-title">Announcements</div>
+		<div class="news-ticker">
+			<div class="news-ticker-contant">
+				<div class="nt-item"><span class="new">new</span>New project beta starts this Friday! Join Discord for details. </div>
+				<div class="nt-item"><span class="strategy">update</span>Game v1.0.4 patch released on Play Store. Fixes performance on older Android versions. </div>
+				<div class="nt-item"><span class="racing">featured</span>Check out our latest Dev Stream on YouTube for sneak peeks. </div>
+			</div>
+		</div>
+	</div>
+	<!-- Announcements section end -->
 
-  <script src="assets/js/isotope.min.js"></script>
-  <script src="assets/js/owl-carousel.js"></script>
-  <script src="assets/js/tabs.js"></script>
-  <script src="assets/js/popup.js"></script>
-  <script src="assets/js/custom.js"></script>
+
+	<!-- Page info section -->
+	<section class="page-info-section set-bg" data-setbg="img/page-top-bg/3.jpg">
+		<div class="pi-content">
+			<div class="container">
+				<div class="row">
+					<div class="col-xl-5 col-lg-6 text-white">
+						<h2>YouTube & Streams</h2>
+						<p>Check out our developers' streams, YouTuber review videos, and gameplay tutorials. We value content creators!</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Page info section -->
 
 
-  </body>
+	<!-- Page section -->
+	<section class="page-section community-page spad">
+		<div class="container">
+			<div class="row g-4">
+				<!-- YouTubers Section -->
+				<div class="col-lg-8">
+					<h3 class="text-white mb-4">Featured Gameplay & Streams</h3>
+					<div class="row g-4">
+						<!-- Video 1 -->
+						<div class="col-md-6">
+							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
+								<div>
+									<div class="ratio ratio-16x9 mb-3">
+										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Shadow Run Gameplay" class="rounded-3" allowfullscreen></iframe>
+									</div>
+									<h5 class="text-white">Shadow Run - Complete Walkthrough</h5>
+									<p class="text-white-50 small mt-2">Check out this detailed level-by-level guide showing how to unlock all futuristic ships and maximize points.</p>
+								</div>
+								<div class="mt-3 text-muted small">
+									<i class="fa fa-user me-1"></i> GameSpotter &nbsp;&bull;&nbsp; <i class="fa fa-eye me-1"></i> 10K+ views
+								</div>
+							</div>
+						</div>
+						<!-- Video 2 -->
+						<div class="col-md-6">
+							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
+								<div>
+									<div class="ratio ratio-16x9 mb-3">
+										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="HyperDrive Cosmic Drift Review" class="rounded-3" allowfullscreen></iframe>
+									</div>
+									<h5 class="text-white">HyperDrive: First Impressions & Review</h5>
+									<p class="text-white-50 small mt-2">A deep-dive review of our Cosmic Drift simulator, reviewing the gravity settings and spaceship upgrades.</p>
+								</div>
+								<div class="mt-3 text-muted small">
+									<i class="fa fa-user me-1"></i> RetroRacer &nbsp;&bull;&nbsp; <i class="fa fa-eye me-1"></i> 25K+ views
+								</div>
+							</div>
+						</div>
+						<!-- Video 3 -->
+						<div class="col-md-6">
+							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
+								<div>
+									<div class="ratio ratio-16x9 mb-3">
+										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Focus Timer Walkthrough" class="rounded-3" allowfullscreen></iframe>
+									</div>
+									<h5 class="text-white">How I Double My Productivity using Ekdant Timer</h5>
+									<p class="text-white-50 small mt-2">A productivity YouTuber shows their setup using our Focus Timer to optimize daily scheduling.</p>
+								</div>
+								<div class="mt-3 text-muted small">
+									<i class="fa fa-user me-1"></i> FocusMaster &nbsp;&bull;&nbsp; <i class="fa fa-eye me-1"></i> 5K+ views
+								</div>
+							</div>
+						</div>
+						<!-- Video 4 -->
+						<div class="col-md-6">
+							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
+								<div>
+									<div class="ratio ratio-16x9 mb-3">
+										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Developer Devlog #1" class="rounded-3" allowfullscreen></iframe>
+									</div>
+									<h5 class="text-white">Ekdant Studio Devlog #1 - RPG Sandbox</h5>
+									<p class="text-white-50 small mt-2">Follow our devs behind the scenes as they write pixel collision logic and generate sandbox biomes.</p>
+								</div>
+								<div class="mt-3 text-muted small">
+									<i class="fa fa-user me-1"></i> Ekdant Studio Devs &nbsp;&bull;&nbsp; <i class="fa fa-eye me-1"></i> Official Devlog
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
 
+				<!-- Creator Program Sidebar -->
+				<div class="col-lg-4">
+					<div class="bg-dark p-4 rounded-4 text-white">
+						<h4 class="text-warning mb-3">Youtuber Key Requests</h4>
+						<p class="text-white-50 small">Are you an active streamer, mobile game reviewer, or tech channel creator? We would love to collaborate with you!</p>
+						<hr class="border-secondary">
+						<h5 class="text-warning h6 mb-2">What we provide:</h5>
+						<ul class="small text-white-50 ps-3 mb-4">
+							<li class="mb-1">Early Access APKs / Google Play Testing access.</li>
+							<li class="mb-1">Free promo codes/keys for in-app purchases.</li>
+							<li class="mb-1">Cross-promotion on our social channels & Discord.</li>
+						</ul>
+						<h5 class="text-warning h6 mb-2">Requirements:</h5>
+						<ul class="small text-white-50 ps-3 mb-4">
+							<li class="mb-1">Active YouTube, Twitch, or TikTok channel.</li>
+							<li class="mb-1">Content focused on Android, gaming, or app reviews.</li>
+						</ul>
+						<a href="contact.html" class="btn btn-warning rounded-pill w-100 fw-bold text-dark">Request Media Keys</a>
+					</div>
+					
+					<div class="bg-dark p-4 rounded-4 text-white mt-4">
+						<h4 class="text-warning mb-3">Subscribe to Our Channel</h4>
+						<p class="text-white-50 small">Get official updates, dev streams, and new app launch trailers directly from our studio.</p>
+						<a href="https://youtube.com" target="_blank" class="btn btn-danger w-100 rounded-pill fw-bold"><i class="fa fa-youtube-play me-2"></i>Official YouTube</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Page section end -->
+
+
+	<!-- Footer top section -->
+	<section class="footer-top-section text-white bg-dark">
+		<div class="container py-5">
+			<div class="row g-4">
+				<div class="col-lg-4">
+					<div class="footer-logo">
+						<h3 class="text-warning mb-3">EKDANT STUDIO</h3>
+						<p class="text-white-50">Developing premium, responsive, and incredibly fun mobile apps and games. Explore our creations on the Google Play Store.</p>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6">
+					<div class="footer-widget">
+						<h4 class="fw-title text-warning mb-3">Join Testing Community</h4>
+						<p class="text-white-50">Be the first to play and review. Sign up for our Android beta groups and discord servers to receive exclusive benefits.</p>
+						<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-outline-warning rounded-pill mt-2 px-4"><i class="fa fa-comments me-2"></i>Join Discord</a>
+					</div>
+				</div>
+				<div class="col-lg-4 col-md-6">
+					<div class="footer-widget">
+						<h4 class="fw-title text-warning mb-3">Contact Developer</h4>
+						<p class="text-white-50">For inquiries, partnerships, review requests, or bug reports, feel free to contact us directly.</p>
+						<a href="contact.html" class="btn btn-warning rounded-pill mt-2 px-4 text-dark fw-bold">Contact Page</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!-- Footer top section end -->
+
+
+	<!-- Footer section -->
+	<footer class="footer-section bg-black text-center py-4 border-top border-warning">
+		<div class="container">
+			<ul class="list-inline mb-3">
+				<li class="list-inline-item mx-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+				<li class="list-inline-item mx-2"><a href="review.html" class="text-white text-decoration-none">Apps & Games</a></li>
+				<li class="list-inline-item mx-2"><a href="streams.html" class="text-white text-decoration-none">YouTube & Streams</a></li>
+				<li class="list-inline-item mx-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
+			</ul>
+			<p class="copyright text-white-50 mb-0">
+				&copy; <script>document.write(new Date().getFullYear());</script> Ekdant Studio. All rights reserved.
+			</p>
+		</div>
+	</footer>
+	<!-- Footer section end -->
+
+
+	<!--====== Javascripts & Jquery ======-->
+	<script src="js/jquery-3.2.1.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="js/owl.carousel.min.js"></script>
+	<script src="js/jquery.marquee.min.js"></script>
+	<script src="js/main.js"></script>
+</body>
 </html>
