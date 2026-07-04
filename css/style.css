@@ -9,10 +9,23 @@
 /* Template default CSS
 /*---------------------------*/
 
+:root {
+	--font-primary: 'Inter', sans-serif;
+	--font-title: 'Orbitron', sans-serif;
+	--color-bg-dark: #070809;
+	--color-bg-card: rgba(18, 20, 23, 0.65);
+	--color-accent-amber: #ffaa00;
+	--color-accent-cyan: #00ffcc;
+	--border-glass: 1px solid rgba(255, 255, 255, 0.08);
+	--shadow-glow: 0 0 20px rgba(255, 170, 0, 0.25);
+}
+
 html,
 body {
 	height: 100%;
-	font-family: 'Roboto', sans-serif;
+	font-family: var(--font-primary);
+	background-color: var(--color-bg-dark);
+	color: #e5e7eb;
 	-webkit-font-smoothing: antialiased;
 	font-smoothing: antialiased;
 }
@@ -24,8 +37,10 @@ h4,
 h5,
 h6 {
 	margin: 0;
-	font-weight: 500;
-	color: #131313;
+	font-family: var(--font-title);
+	font-weight: 700;
+	color: #ffffff;
+	letter-spacing: 0.5px;
 }
 
 h1 {
@@ -1508,4 +1523,195 @@ ol {
 	.page-info-section .pi-content h2 {
 		font-size: 40px;
 	}
+}
+
+/* ==========================================================================
+   AAA modern custom styles
+   ========================================================================== */
+
+/* Glassmorphism Cards */
+.glass-card {
+	background: rgba(18, 20, 23, 0.45);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.06);
+	box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+	border-radius: 16px;
+	transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+	overflow: hidden;
+}
+
+.glass-card:hover {
+	transform: translateY(-8px);
+	border-color: var(--color-accent-amber);
+	box-shadow: 0 12px 40px 0 rgba(255, 170, 0, 0.15);
+}
+
+/* Buttons and Links */
+.aaa-btn-primary {
+	background: linear-gradient(135deg, #ffaa00 0%, #ff8800 100%);
+	color: #070809 !important;
+	font-family: var(--font-title);
+	font-weight: 700;
+	border: none;
+	padding: 12px 30px;
+	border-radius: 50px;
+	letter-spacing: 1px;
+	transition: all 0.3s ease;
+	text-transform: uppercase;
+	font-size: 13px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: 0 4px 15px rgba(255, 170, 0, 0.3);
+}
+
+.aaa-btn-primary:hover {
+	transform: scale(1.05);
+	box-shadow: 0 6px 20px rgba(255, 170, 0, 0.5);
+}
+
+.aaa-btn-outline {
+	background: transparent;
+	color: #ffffff !important;
+	font-family: var(--font-title);
+	font-weight: 700;
+	border: 2px solid rgba(255, 255, 255, 0.15);
+	padding: 10px 28px;
+	border-radius: 50px;
+	letter-spacing: 1px;
+	transition: all 0.3s ease;
+	text-transform: uppercase;
+	font-size: 13px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.aaa-btn-outline:hover {
+	border-color: var(--color-accent-amber);
+	color: var(--color-accent-amber) !important;
+	transform: scale(1.05);
+}
+
+/* Social Header Icons */
+.header-social-link {
+	color: rgba(255, 255, 255, 0.7);
+	font-size: 24px;
+	margin-left: 20px;
+	transition: all 0.2s ease;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.header-social-link:hover {
+	color: var(--color-accent-amber);
+	transform: scale(1.15);
+}
+
+.header-social-link.discord:hover {
+	color: #5865F2;
+}
+
+.header-social-link.playstore:hover {
+	color: #3bccff;
+}
+
+.header-social-link.youtube:hover {
+	color: #FF0000;
+}
+
+/* Logo design */
+.site-logo img,
+.logo-container img {
+	height: 20px !important;
+	width: auto !important;
+	margin-right: 8px;
+	vertical-align: middle;
+}
+
+/* Tab controls */
+.project-tabs {
+	display: flex;
+	justify-content: center;
+	gap: 15px;
+	margin-bottom: 30px;
+}
+
+.project-tab-btn {
+	background: rgba(255, 255, 255, 0.03);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	color: #ffffff;
+	padding: 10px 24px;
+	border-radius: 30px;
+	font-family: var(--font-title);
+	font-weight: 600;
+	font-size: 14px;
+	letter-spacing: 0.5px;
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+
+.project-tab-btn:hover,
+.project-tab-btn.active {
+	background: var(--color-accent-amber);
+	color: #070809;
+	border-color: var(--color-accent-amber);
+	box-shadow: 0 4px 15px rgba(255, 170, 0, 0.3);
+}
+
+/* App / Game differentiation tags */
+.cata-badge {
+	position: absolute;
+	top: 15px;
+	left: 15px;
+	padding: 5px 14px;
+	font-family: var(--font-title);
+	font-size: 10px;
+	font-weight: 700;
+	text-transform: uppercase;
+	border-radius: 4px;
+	letter-spacing: 1px;
+}
+
+.cata-badge.game {
+	background: #ff2a5f;
+	color: #ffffff;
+}
+
+.cata-badge.app {
+	background: #00ccff;
+	color: #ffffff;
+}
+
+/* Requirements & Features block */
+.spec-box {
+	background: rgba(255, 255, 255, 0.02);
+	border: 1px solid rgba(255, 255, 255, 0.05);
+	border-radius: 12px;
+	padding: 20px;
+	height: 100%;
+}
+
+/* Space Optimization Utilities */
+.spad {
+	padding-top: 50px !important;
+	padding-bottom: 50px !important;
+}
+
+.section-title {
+	margin-bottom: 35px !important;
+}
+
+.page-info-section {
+	padding: 60px 0 !important;
+}
+
+.hero-slider .hs-item {
+	height: 440px !important;
+}
+
+.hero-slider .hs-item .hs-text {
+	padding-top: 100px !important;
 }

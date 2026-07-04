@@ -10,13 +10,13 @@
 	<link href="img/favicon.ico" rel="shortcut icon"/>
 
 	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 	<!-- Stylesheets -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css"/>
 	<link rel="stylesheet" href="css/owl.carousel.css"/>
-	<link rel="stylesheet" href="css/style.css"/>
+	<link rel="stylesheet" href="css/style.css?v=1.1"/>
 	<link rel="stylesheet" href="css/animate.css"/>
 
 </head>
@@ -30,8 +30,9 @@
 	<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
 		<div class="container py-2">
 			<!-- logo -->
-			<a class="site-logo navbar-brand d-flex align-items-center" href="index.html">
-				<span style="font-weight: 800; font-size: 24px; color: #ffb320; letter-spacing: 1px;">EKDANT STUDIO</span>
+			<a class="site-logo navbar-brand d-flex align-items-center logo-container" href="index.html">
+				<img src="img/logo.png" alt="Ekdant Studio Logo">
+				<span style="font-weight: 800; font-size: 16px; color: #ffb320; letter-spacing: 1px; font-family: var(--font-title);">EKDANT STUDIO</span>
 			</a>
 			<!-- responsive toggler -->
 			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,13 +42,20 @@
 			<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
 				<ul class="navbar-nav align-items-center">
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="index.html">Home</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="review.html">Apps & Games</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="games.html">Games</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="apps.html">Apps</a></li>
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium active" href="streams.html">YouTube & Streams</a></li>
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
 				</ul>
-				<div class="ms-lg-4 my-2 my-lg-0">
-					<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">
-						<i class="fa fa-comments me-2"></i>Discord
+				<div class="d-flex align-items-center ms-lg-3 my-2 my-lg-0">
+					<a href="https://discord.gg/your-discord-link" target="_blank" class="header-social-link discord" title="Join our Discord">
+						<i class="fa fa-comments"></i>
+					</a>
+					<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="header-social-link playstore" title="PlayStore Publisher Page">
+						<i class="fa fa-android"></i>
+					</a>
+					<a href="https://youtube.com/@ekdantstudio" target="_blank" class="header-social-link youtube" title="YouTube Channel">
+						<i class="fa fa-youtube-play"></i>
 					</a>
 				</div>
 			</div>
@@ -224,7 +232,8 @@
 		<div class="container">
 			<ul class="list-inline mb-3">
 				<li class="list-inline-item mx-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
-				<li class="list-inline-item mx-2"><a href="review.html" class="text-white text-decoration-none">Apps & Games</a></li>
+				<li class="list-inline-item mx-2"><a href="games.html" class="text-white text-decoration-none">Games</a></li>
+				<li class="list-inline-item mx-2"><a href="apps.html" class="text-white text-decoration-none">Apps</a></li>
 				<li class="list-inline-item mx-2"><a href="streams.html" class="text-white text-decoration-none">YouTube & Streams</a></li>
 				<li class="list-inline-item mx-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
 			</ul>

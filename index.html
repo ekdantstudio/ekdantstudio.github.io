@@ -10,13 +10,13 @@
 	<link href="img/favicon.ico" rel="shortcut icon"/>
 
 	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css?family=Roboto:400,400i,500,500i,700,700i" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 
 	<!-- Stylesheets -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css"/>
 	<link rel="stylesheet" href="css/owl.carousel.css"/>
-	<link rel="stylesheet" href="css/style.css"/>
+	<link rel="stylesheet" href="css/style.css?v=1.1"/>
 	<link rel="stylesheet" href="css/animate.css"/>
 
 </head>
@@ -30,8 +30,9 @@
 	<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
 		<div class="container py-2">
 			<!-- logo -->
-			<a class="site-logo navbar-brand d-flex align-items-center" href="index.html">
-				<span style="font-weight: 800; font-size: 24px; color: #ffb320; letter-spacing: 1px;">EKDANT STUDIO</span>
+			<a class="site-logo navbar-brand d-flex align-items-center logo-container" href="index.html">
+				<img src="img/logo.png" alt="Ekdant Studio Logo">
+				<span style="font-weight: 800; font-size: 16px; color: #ffb320; letter-spacing: 1px; font-family: var(--font-title);">EKDANT STUDIO</span>
 			</a>
 			<!-- responsive toggler -->
 			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -41,13 +42,20 @@
 			<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
 				<ul class="navbar-nav align-items-center">
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium active" href="index.html">Home</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="review.html">Apps & Games</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="games.html">Games</a></li>
+					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="apps.html">Apps</a></li>
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="streams.html">YouTube & Streams</a></li>
 					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
 				</ul>
-				<div class="ms-lg-4 my-2 my-lg-0">
-					<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">
-						<i class="fa fa-comments me-2"></i>Discord
+				<div class="d-flex align-items-center ms-lg-3 my-2 my-lg-0">
+					<a href="https://discord.gg/your-discord-link" target="_blank" class="header-social-link discord" title="Join our Discord">
+						<i class="fa fa-comments"></i>
+					</a>
+					<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="header-social-link playstore" title="PlayStore Publisher Page">
+						<i class="fa fa-android"></i>
+					</a>
+					<a href="https://youtube.com/@ekdantstudio" target="_blank" class="header-social-link youtube" title="YouTube Channel">
+						<i class="fa fa-youtube-play"></i>
 					</a>
 				</div>
 			</div>
@@ -164,61 +172,96 @@
 	<section class="recent-game-section spad set-bg" data-setbg="img/recent-game-bg.png">
 		<div class="container">
 			<div class="section-title">
-				<div class="cata new">featured</div>
-				<h2>Our Apps & Games</h2>
+				<div class="cata new">catalog</div>
+				<h2>Featured Android Games</h2>
 			</div>
-			<div class="row">
-				<div class="col-lg-4 col-md-6">
-					<div class="recent-game-item">
-						<div class="rgi-thumb set-bg" data-setbg="img/recent-game/1.jpg">
-							<div class="cata new">Game</div>
-						</div>
-						<div class="rgi-content">
-							<h5>Shadow Run: Retro Arcade</h5>
-							<p>An action-packed retro neon runner. Dash through obstacles, upgrade ships, and compete globally.</p>
-							<a href="https://play.google.com/store" target="_blank" class="comment">Download on PlayStore</a>
-							<div class="rgi-extra">
-								<div class="rgi-star"><img src="img/icons/star.png" alt=""></div>
-								<div class="rgi-heart"><img src="img/icons/heart.png" alt=""></div>
+			<div class="row g-4">
+				<!-- Game 1 -->
+				<div class="col-lg-6 col-md-12">
+					<div class="recent-game-item glass-card p-3 position-relative h-100 d-flex flex-column justify-content-between">
+						<div>
+							<span class="cata-badge game">Game</span>
+							<div class="rgi-thumb set-bg rounded-3" data-setbg="img/recent-game/1.jpg" style="height: 250px;">
 							</div>
+							<div class="rgi-content mt-3">
+								<h4 class="text-white">Shadow Run: Retro Arcade</h4>
+								<p class="text-white-50 mt-2">An action-packed retro neon runner. Dash through obstacles, upgrade your ships, and compete globally on live leaderboards.</p>
+							</div>
+						</div>
+						<div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25">
+							<a href="https://play.google.com/store" target="_blank" class="aaa-btn-primary">Get on PlayStore</a>
+							<a href="shadow-run.html" class="aaa-btn-outline">Learn More</a>
 						</div>
 					</div>	
 				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="recent-game-item">
-						<div class="rgi-thumb set-bg" data-setbg="img/recent-game/2.jpg">
-							<div class="cata racing">Game</div>
-						</div>
-						<div class="rgi-content">
-							<h5>HyperDrive: Cosmic Drift</h5>
-							<p>High-speed space racing simulator. Test your reflexes in futuristic gravity-defying race tracks.</p>
-							<a href="https://play.google.com/store" target="_blank" class="comment">Download on PlayStore</a>
-							<div class="rgi-extra">
-								<div class="rgi-star"><img src="img/icons/star.png" alt=""></div>
-								<div class="rgi-heart"><img src="img/icons/heart.png" alt=""></div>
+				<!-- Game 2 -->
+				<div class="col-lg-6 col-md-12">
+					<div class="recent-game-item glass-card p-3 position-relative h-100 d-flex flex-column justify-content-between">
+						<div>
+							<span class="cata-badge game">Game</span>
+							<div class="rgi-thumb set-bg rounded-3" data-setbg="img/recent-game/2.jpg" style="height: 250px;">
+							</div>
+							<div class="rgi-content mt-3">
+								<h4 class="text-white">HyperDrive: Cosmic Drift</h4>
+								<p class="text-white-50 mt-2">High-speed space racing simulator. Test your reflexes in futuristic gravity-defying race tracks with realistic physics simulation.</p>
 							</div>
 						</div>
-					</div>	
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="recent-game-item">
-						<div class="rgi-thumb set-bg" data-setbg="img/recent-game/3.jpg">
-							<div class="cata adventure">Utility</div>
-						</div>
-						<div class="rgi-content">
-							<h5>Ekdant Focus Timer</h5>
-							<p>A minimalist pomodoro productivity app designed to keep you focused and monitor flow state.</p>
-							<a href="https://play.google.com/store" target="_blank" class="comment">Download on PlayStore</a>
-							<div class="rgi-extra">
-								<div class="rgi-star"><img src="img/icons/star.png" alt=""></div>
-								<div class="rgi-heart"><img src="img/icons/heart.png" alt=""></div>
-							</div>
+						<div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25">
+							<a href="https://play.google.com/store" target="_blank" class="aaa-btn-primary">Get on PlayStore</a>
+							<a href="hyperdrive.html" class="aaa-btn-outline">Learn More</a>
 						</div>
 					</div>	
 				</div>
 			</div>
-			<div class="text-center mt-4">
-				<a href="review.html" class="site-btn">View All Projects</a>
+
+			<!-- Divider / Accent -->
+			<div class="my-5 py-2"></div>
+
+			<div class="section-title">
+				<div class="cata adventure">utility</div>
+				<h2>Featured Android Apps</h2>
+			</div>
+			<div class="row g-4">
+				<!-- App 1 -->
+				<div class="col-lg-6 col-md-12">
+					<div class="recent-game-item glass-card p-3 position-relative h-100 d-flex flex-column justify-content-between">
+						<div>
+							<span class="cata-badge app">App</span>
+							<div class="rgi-thumb set-bg rounded-3" data-setbg="img/recent-game/3.jpg" style="height: 250px;">
+							</div>
+							<div class="rgi-content mt-3">
+								<h4 class="text-white">Ekdant Focus Timer</h4>
+								<p class="text-white-50 mt-2">A minimalist pomodoro productivity app designed to keep you focused, manage your time, and monitor flow state.</p>
+							</div>
+						</div>
+						<div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25">
+							<a href="https://play.google.com/store" target="_blank" class="aaa-btn-primary">Get on PlayStore</a>
+							<a href="focus-timer.html" class="aaa-btn-outline">Learn More</a>
+						</div>
+					</div>	
+				</div>
+				<!-- App 2 -->
+				<div class="col-lg-6 col-md-12">
+					<div class="recent-game-item glass-card p-3 position-relative h-100 d-flex flex-column justify-content-between">
+						<div>
+							<span class="cata-badge app">App</span>
+							<div class="rgi-thumb set-bg rounded-3" data-setbg="img/features/2.jpg" style="height: 250px;">
+							</div>
+							<div class="rgi-content mt-3">
+								<h4 class="text-white">PDF Reader & Scanner</h4>
+								<p class="text-white-50 mt-2">A lightweight, lightning-fast PDF viewer and document scanner for professional on-the-go productivity.</p>
+							</div>
+						</div>
+						<div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25">
+							<a href="https://play.google.com/store" target="_blank" class="aaa-btn-primary">Get on PlayStore</a>
+							<a href="pdf-reader.html" class="aaa-btn-outline">Learn More</a>
+						</div>
+					</div>	
+				</div>
+			</div>
+
+			<div class="text-center mt-5">
+				<a href="review.html" class="aaa-btn-primary">View All Projects</a>
 			</div>
 		</div>
 	</section>
@@ -360,7 +403,8 @@
 		<div class="container">
 			<ul class="list-inline mb-3">
 				<li class="list-inline-item mx-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
-				<li class="list-inline-item mx-2"><a href="review.html" class="text-white text-decoration-none">Apps & Games</a></li>
+				<li class="list-inline-item mx-2"><a href="games.html" class="text-white text-decoration-none">Games</a></li>
+				<li class="list-inline-item mx-2"><a href="apps.html" class="text-white text-decoration-none">Apps</a></li>
 				<li class="list-inline-item mx-2"><a href="streams.html" class="text-white text-decoration-none">YouTube & Streams</a></li>
 				<li class="list-inline-item mx-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
 			</ul>
