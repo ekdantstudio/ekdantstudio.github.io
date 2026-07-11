@@ -1,0 +1,16 @@
+# Social Media & Developer Links
+# Customize these URLs to update them globally across the entire website at runtime.
+PLAYSTORE_URL=https://play.google.com/store/apps/developer?id=Ekdant+Studio
+#DISCORD_URL=https://discord.gg/your-discord-link
+DISCORD_URL=https://discord.gg/K7feFtvbF
+
+#YOUTUBE_URL=https://youtube.com/@ekdantstudio
+YOUTUBE_URL=https://youtube.com/@theshowngaming?si=mQor9I457i2pTWou
+
+# Announcements list
+# Use format: type | content
+# Types can be: new, update, racing, strategy, featured, etc. to color-code them.
+ANNOUNCEMENT=new | New project beta starts this Friday! Join Discord for details.
+ANNOUNCEMENT=update | Game v1.0.4 patch released on Play Store. Fixes performance on older Android versions.
+ANNOUNCEMENT=featured | Check out our latest Dev Stream on YouTube for sneak peeks.
+ANNOUNCEMENT=new | Help us beta-test our upcoming games and apps!
