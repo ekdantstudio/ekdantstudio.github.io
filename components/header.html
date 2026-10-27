@@ -1,5 +1,5 @@
 <!-- Header section -->
-<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
+<header class="header-section navbar navbar-expand-lg p-0">
     <div class="container py-2">
         <!-- logo -->
         <a class="site-logo navbar-brand d-flex align-items-center logo-container" href="index.html">
@@ -13,11 +13,12 @@
         <!-- site menu -->
         <div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
             <ul class="navbar-nav align-items-center">
-                <li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="index.html">Home</a></li>
-                <li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="games.html">Games</a></li>
-                <li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="apps.html">Apps</a></li>
-                <li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="streams.html">YouTube & Streams</a></li>
-                <li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="games.html">Games</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="apps.html">Apps</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="press.html">Press Kit</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="streams.html">YouTube & Streams</a></li>
+                <li class="nav-item"><a class="nav-link px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
             </ul>
             <div class="d-flex align-items-center ms-lg-3 my-2 my-lg-0">
                 <a href="https://discord.gg/K7feFtvbF" target="_blank" class="header-social-link discord" title="Join our Discord">
@@ -26,9 +27,17 @@
                 <a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="header-social-link playstore" title="PlayStore Publisher Page">
                     <i class="fa fa-android"></i>
                 </a>
+                <a href="https://store.steampowered.com" target="_blank" class="header-social-link steam" title="Steam Publisher Page">
+                    <i class="fa fa-steam"></i>
+                </a>
                 <a href="https://youtube.com/@theshowngaming" target="_blank" class="header-social-link youtube" title="YouTube Channel">
                     <i class="fa fa-youtube-play"></i>
                 </a>
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle-btn" class="header-theme-toggle ms-2" type="button" aria-label="Toggle dark/light mode" title="Toggle dark/light mode">
+                    <i class="fa fa-moon-o theme-icon-dark"></i>
+                    <i class="fa fa-sun-o theme-icon-light" style="display: none;"></i>
+                </button>
             </div>
         </div>
     </div>

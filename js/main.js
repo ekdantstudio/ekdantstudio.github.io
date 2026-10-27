@@ -1,7 +1,7 @@
 /* =================================
 ------------------------------------
 	Ekdant Studio - Main JS
-	Version: 1.7 (Fail-Safe & Instant)
+	Version: 1.9.0 (Theme & Indie Engine)
  ------------------------------------ 
  ====================================*/
 
@@ -13,15 +13,51 @@
     window.studioEngineLoaded = true;
 
     // 1. Core Config
-    const CACHE_V = '1.7.0';
-    const isLocal = window.location.protocol === 'file:';
+    const CACHE_V = '1.9.0';
+    const rel = '';
 
-    const getRelRoot = () => {
-        const path = window.location.pathname;
-        if (path.includes('/legacy-templates/')) return '../';
-        return '';
-    };
-    const rel = getRelRoot();
+    /*------------------
+		Theme Engine
+	--------------------*/
+    function getStoredTheme() {
+        return localStorage.getItem('studio_theme') || 'dark';
+    }
+
+    function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem('studio_theme', theme);
+        updateThemeToggleButton(theme);
+    }
+
+    function updateThemeToggleButton(theme) {
+        const $btn = $('#theme-toggle-btn');
+        if ($btn.length) {
+            if (theme === 'light') {
+                $btn.find('.theme-icon-dark').hide();
+                $btn.find('.theme-icon-light').show();
+                $btn.attr('title', 'Switch to Dark Mode');
+            } else {
+                $btn.find('.theme-icon-light').hide();
+                $btn.find('.theme-icon-dark').show();
+                $btn.attr('title', 'Switch to Light Mode');
+            }
+        }
+    }
+
+    function initThemeToggle() {
+        const current = getStoredTheme();
+        applyTheme(current);
+
+        $(document).on('click', '#theme-toggle-btn', function (e) {
+            e.preventDefault();
+            const active = getStoredTheme();
+            const next = active === 'dark' ? 'light' : 'dark';
+            applyTheme(next);
+        });
+    }
+
+    // Apply theme immediately to html
+    document.documentElement.setAttribute('data-theme', getStoredTheme());
 
     // 2. Fail-Safe: Always show the site after a short delay
     const revealSite = () => {
@@ -32,7 +68,7 @@
             initScrollAnimations();
         }
     };
-    const revealTimer = setTimeout(revealSite, 1500); // Shorter timeout for better UX
+    const revealTimer = setTimeout(revealSite, 1200);
 
     /*------------------
 		Visual Engines
@@ -84,10 +120,6 @@
         const headerCont = document.getElementById('header-placeholder');
         const footerCont = document.getElementById('footer-placeholder');
 
-        if (isLocal) {
-            console.warn("CORS: Local file detected. Dynamic components may be blocked by browser security.");
-        }
-
         try {
             if (headerCont) {
                 const res = await fetch(rel + 'components/header.html?v=' + CACHE_V).catch(() => null);
@@ -114,6 +146,7 @@
                     $('#copyright-year').text(new Date().getFullYear());
                 }
             }
+            updateThemeToggleButton(getStoredTheme());
         } catch (e) { console.error("Component load failed", e); }
     }
 
@@ -162,25 +195,38 @@
                 };
 
                 projects.forEach(p => {
+                    const statusClass = p.statusColor ? `bg-${p.statusColor}` : 'bg-warning';
+                    const steamBtn = p.steam ? `
+                        <a href="${p.steam}" target="_blank" class="btn btn-outline-info btn-sm rounded-pill px-3 ms-1" title="Wishlist on Steam">
+                            <i class="fa fa-steam me-1"></i>Steam
+                        </a>` : '';
+
                     const card = `
                     <div class="col-lg-6 col-md-12 project-item ${p.type}">
                         <div class="recent-game-item glass-card p-3 position-relative h-100 d-flex flex-column justify-content-between">
                             <div>
-                                <span class="cata-badge ${p.type}">${p.badge}</span>
-                                <div class="rgi-thumb set-bg rounded-3" data-setbg="${rel + p.image}" style="height: 250px;"></div>
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="cata-badge ${p.type}">${p.badge}</span>
+                                    <span class="badge ${statusClass} text-dark font-title small">${p.status || 'Coming Soon'}</span>
+                                </div>
+                                <div class="rgi-thumb set-bg rounded-3 overflow-hidden" data-setbg="${rel + p.image}" style="height: 240px; background-size: cover; background-position: center;"></div>
                                 <div class="rgi-content mt-3">
                                     <h4 class="text-white">${p.title}</h4>
-                                    <p class="text-white-50 mt-2">${p.description}</p>
+                                    <p class="text-white-50 mt-2 small">${p.description}</p>
                                 </div>
                             </div>
                             <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top border-secondary border-opacity-25">
-                                <a href="${p.playstore}" target="_blank">
-                                    <img src="${rel}img/google-play-badge.png" alt="Play Store" style="height: 40px;" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg'">
-                                </a>
-                                <a href="${rel + p.link}" class="aaa-btn-outline">Details</a>
+                                <div class="d-flex align-items-center">
+                                    <a href="${p.playstore}" target="_blank" class="me-1" title="Google Play Store">
+                                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" alt="Play Store" style="height: 36px;">
+                                    </a>
+                                    ${steamBtn}
+                                </div>
+                                <a href="${rel + p.link}" class="aaa-btn-outline py-2 px-3">Overview</a>
                             </div>
                         </div>
                     </div>`;
+
                     if (cont.homeGames.length && p.featured && p.type === 'game') cont.homeGames.append(card);
                     if (cont.homeApps.length && p.featured && p.type === 'app') cont.homeApps.append(card);
                     if (cont.all.length) cont.all.append(card);
@@ -188,36 +234,89 @@
                     if (cont.apps.length && p.type === 'app') cont.apps.append(card);
                 });
 
+                // Match query parameter ?id=<game-id> or match filename
+                const urlParams = new URLSearchParams(window.location.search);
+                const reqId = urlParams.get('id');
                 const cur = window.location.pathname.split("/").pop() || 'index.html';
-                const proj = projects.find(p => p.link === cur || p.link === cur + '.html');
-                if (proj && typeof renderProjectDetail === 'function') renderProjectDetail(proj);
-                initBackgrounds(); // Apply to new cards
+
+                let proj = null;
+                if (reqId) {
+                    proj = projects.find(p => p.id === reqId);
+                } else {
+                    proj = projects.find(p => p.link === cur || p.link === cur + '.html');
+                }
+
+                if (proj && typeof window.renderProjectDetail === 'function') {
+                    window.renderProjectDetail(proj);
+                }
+
+                initBackgrounds(); // Apply background images to dynamically created cards
             }
         } catch (e) { console.error("Data load failed", e); }
     }
 
-    // Function specifically for detail pages (if exists)
+    // Dynamic detail page renderer
     window.renderProjectDetail = function(p) {
         document.title = p.title + " | Ekdant Studio";
         $('#proj-title').text(p.title);
         $('#proj-tagline').text(p.tagline);
-        $('#proj-rating').html('<i class="fa fa-star"></i> ' + p.rating + ' Rating');
-        $('#proj-downloads').html('<i class="fa fa-download"></i> ' + p.downloads + ' Downloads');
-        $('#proj-hero-bg').attr('data-setbg', rel + p.image).css('background-image', 'url(' + (rel + p.image) + ')');
-        $('#proj-play-link').attr('href', p.playstore);
-        $('#spec-version').text(p.version);
-        $('#spec-size').text(p.size);
-        $('#spec-req').text(p.req);
-        if ($('#proj-trailer').length) $('#proj-trailer').attr('src', 'https://www.youtube.com/embed/' + p.trailer);
-        const $feat = $('#proj-features');
-        if ($feat.length) {
-            $feat.empty();
-            p.features.forEach(f => $feat.append('<div class="col-md-6 mb-4"><div class="spec-box glass-card h-100"><h5 class="text-white mb-2"><i class="fa ' + f.icon + ' text-warning me-2"></i>' + f.title + '</h5><p class="text-white-50 mb-0 small">' + f.text + '</p></div></div>'));
+        $('#proj-badge').text(p.badge || p.type.toUpperCase());
+
+        if (p.status) {
+            $('#proj-status').text(p.status.toUpperCase());
+            if (p.statusColor) {
+                $('#proj-status').removeClass('bg-info bg-warning bg-success').addClass('bg-' + p.statusColor);
+            }
         }
+
+        if (p.image) {
+            $('#proj-hero-bg').attr('data-setbg', rel + p.image).css('background-image', 'url(' + (rel + p.image) + ')');
+        }
+
+        if (p.playstore) {
+            $('#proj-play-link').attr('href', p.playstore);
+        }
+
+        if (p.steam) {
+            $('#proj-steam-link').attr('href', p.steam).show();
+        } else {
+            $('#proj-steam-link').hide();
+        }
+
+        $('#spec-genre').text(p.genre || 'Action / Mobile');
+        $('#spec-version').text(p.version || 'In Development');
+        $('#spec-target').text(p.releaseTarget || 'Google Play & Steam');
+        $('#spec-req').text(p.req || 'Android 9.0+ / Windows 10');
+
+        if ($('#proj-trailer').length && p.trailer) {
+            $('#proj-trailer').attr('src', 'https://www.youtube.com/embed/' + p.trailer);
+        }
+
+        const $feat = $('#proj-features');
+        if ($feat.length && p.features) {
+            $feat.empty();
+            p.features.forEach(f => {
+                $feat.append(`
+                    <div class="col-md-6 mb-3">
+                        <div class="spec-box glass-card h-100 p-3">
+                            <h5 class="text-white mb-2"><i class="fa ${f.icon} text-warning me-2"></i>${f.title}</h5>
+                            <p class="text-white-50 mb-0 small">${f.text}</p>
+                        </div>
+                    </div>`);
+            });
+        }
+
         const $shots = $('#proj-screenshots');
-        if ($shots.length) {
+        if ($shots.length && p.screenshots) {
             $shots.empty();
-            p.screenshots.forEach((s, i) => $shots.append('<div class="col-sm-4"><div class="glass-card p-2 text-center"><img src="' + (rel + s) + '" alt="Screen ' + (i+1) + '" class="rounded-3 img-fluid"></div></div>'));
+            p.screenshots.forEach((s, i) => {
+                $shots.append(`
+                    <div class="col-sm-4">
+                        <div class="glass-card p-2 text-center h-100">
+                            <img src="${rel + s}" alt="Screenshot ${i+1}" class="rounded-3 img-fluid">
+                        </div>
+                    </div>`);
+            });
         }
     };
 
@@ -225,16 +324,13 @@
 		Initialization
 	--------------------*/
     $(document).ready(function() {
-        // Step 1: Immediate Static Init
+        initThemeToggle();
         initBackgrounds();
         initHeroSlider();
 
-        // Step 2: Load Components
         loadComponents().then(() => {
-            // Once Header/Footer are ready (or failed), reveal the site
             clearTimeout(revealTimer);
             revealSite();
-            // Step 3: Load Data in background
             loadData();
         });
     });

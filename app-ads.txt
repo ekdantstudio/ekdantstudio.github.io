@@ -1,3 +1,5 @@
-# Ekdant Studio Authorized Digital Sellers
-# Replace 'your-publisher-id' with your actual Google AdMob/AdSense publisher ID
-google.com, pub-your-publisher-id, DIRECT, f08c47fec0942fa0
+# Ekdant Studio App-Ads.txt
+# Placeholder for AdMob / Google Play Developer Verification
+# Format: google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# Replace with your actual AdMob Publisher ID when setting up AdMob
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
