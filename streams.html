@@ -6,7 +6,23 @@
 	<meta name="description" content="Watch YouTube streams, gameplay videos, and reviews of Ekdant Studio Android apps and games. Media resources for content creators.">
 	<meta name="keywords" content="ekdant studio youtube, game streams, media key request, youtuber gameplay">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<!-- Favicon -->   
+	<meta name="theme-color" content="#070809">
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://ekdantstudio.github.io/streams.html">
+	<meta property="og:title" content="YouTube & Streams | Ekdant Studio">
+	<meta property="og:description" content="Watch YouTube streams and gameplay videos by Ekdant Studio.">
+	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
+
+	<!-- Twitter -->
+	<meta property="twitter:card" content="summary_large_image">
+	<meta property="twitter:url" content="https://ekdantstudio.github.io/streams.html">
+	<meta property="twitter:title" content="YouTube & Streams | Ekdant Studio">
+	<meta property="twitter:description" content="Watch YouTube streams and gameplay videos.">
+	<meta property="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+
+	<!-- Favicon -->
 	<link href="img/favicon.ico" rel="shortcut icon"/>
 
 	<!-- Google Fonts -->
@@ -16,9 +32,8 @@
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css"/>
 	<link rel="stylesheet" href="css/owl.carousel.css"/>
-	<link rel="stylesheet" href="css/style.css?v=1.1"/>
 	<link rel="stylesheet" href="css/animate.css"/>
-
+	<link rel="stylesheet" href="css/style.css?v=1.2"/>
 </head>
 <body>
 	<!-- Page Preloder -->
@@ -26,56 +41,8 @@
 		<div class="loader"></div>
 	</div>
 
-	<!-- Header section -->
-	<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
-		<div class="container py-2">
-			<!-- logo -->
-			<a class="site-logo navbar-brand d-flex align-items-center logo-container" href="index.html">
-				<img src="img/logo.png" alt="Ekdant Studio Logo">
-				<span style="font-weight: 800; font-size: 16px; color: #ffb320; letter-spacing: 1px; font-family: var(--font-title);">EKDANT STUDIO</span>
-			</a>
-			<!-- responsive toggler -->
-			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="fa fa-bars text-white fs-3"></span>
-			</button>
-			<!-- site menu -->
-			<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
-				<ul class="navbar-nav align-items-center">
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="index.html">Home</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="games.html">Games</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="apps.html">Apps</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium active" href="streams.html">YouTube & Streams</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
-				</ul>
-				<div class="d-flex align-items-center ms-lg-3 my-2 my-lg-0">
-					<a href="https://discord.gg/your-discord-link" target="_blank" class="header-social-link discord" title="Join our Discord">
-						<i class="fa fa-comments"></i>
-					</a>
-					<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="header-social-link playstore" title="PlayStore Publisher Page">
-						<i class="fa fa-android"></i>
-					</a>
-					<a href="https://youtube.com/@ekdantstudio" target="_blank" class="header-social-link youtube" title="YouTube Channel">
-						<i class="fa fa-youtube-play"></i>
-					</a>
-				</div>
-			</div>
-		</div>
-	</header>
-	<!-- Header section end -->
-
-
-	<!-- Announcements section -->
-	<div class="latest-news-section">
-		<div class="ln-title">Announcements</div>
-		<div class="news-ticker">
-			<div class="news-ticker-contant">
-				<div class="nt-item"><span class="new">new</span>New project beta starts this Friday! Join Discord for details. </div>
-				<div class="nt-item"><span class="strategy">update</span>Game v1.0.4 patch released on Play Store. Fixes performance on older Android versions. </div>
-				<div class="nt-item"><span class="racing">featured</span>Check out our latest Dev Stream on YouTube for sneak peeks. </div>
-			</div>
-		</div>
-	</div>
-	<!-- Announcements section end -->
+	<!-- Shared Header Placeholder -->
+	<div id="header-placeholder"></div>
 
 
 	<!-- Page info section -->
@@ -107,7 +74,8 @@
 							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
 								<div>
 									<div class="ratio ratio-16x9 mb-3">
-										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Shadow Run Gameplay" class="rounded-3" allowfullscreen></iframe>
+										<!-- TODO: Replace with real Video ID -->
+										<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Gameplay Video" class="rounded-3" allowfullscreen></iframe>
 									</div>
 									<h5 class="text-white">Shadow Run - Complete Walkthrough</h5>
 									<p class="text-white-50 small mt-2">Check out this detailed level-by-level guide showing how to unlock all futuristic ships and maximize points.</p>
@@ -122,7 +90,7 @@
 							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
 								<div>
 									<div class="ratio ratio-16x9 mb-3">
-										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="HyperDrive Cosmic Drift Review" class="rounded-3" allowfullscreen></iframe>
+										<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="HyperDrive Cosmic Drift Review" class="rounded-3" allowfullscreen></iframe>
 									</div>
 									<h5 class="text-white">HyperDrive: First Impressions & Review</h5>
 									<p class="text-white-50 small mt-2">A deep-dive review of our Cosmic Drift simulator, reviewing the gravity settings and spaceship upgrades.</p>
@@ -137,7 +105,7 @@
 							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
 								<div>
 									<div class="ratio ratio-16x9 mb-3">
-										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Focus Timer Walkthrough" class="rounded-3" allowfullscreen></iframe>
+										<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Focus Timer Walkthrough" class="rounded-3" allowfullscreen></iframe>
 									</div>
 									<h5 class="text-white">How I Double My Productivity using Ekdant Timer</h5>
 									<p class="text-white-50 small mt-2">A productivity YouTuber shows their setup using our Focus Timer to optimize daily scheduling.</p>
@@ -152,7 +120,7 @@
 							<div class="bg-dark p-3 rounded-4 h-100 d-flex flex-column justify-content-between">
 								<div>
 									<div class="ratio ratio-16x9 mb-3">
-										<iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Developer Devlog #1" class="rounded-3" allowfullscreen></iframe>
+										<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Developer Devlog #1" class="rounded-3" allowfullscreen></iframe>
 									</div>
 									<h5 class="text-white">Ekdant Studio Devlog #1 - RPG Sandbox</h5>
 									<p class="text-white-50 small mt-2">Follow our devs behind the scenes as they write pixel collision logic and generate sandbox biomes.</p>
@@ -197,52 +165,8 @@
 	<!-- Page section end -->
 
 
-	<!-- Footer top section -->
-	<section class="footer-top-section text-white bg-dark">
-		<div class="container py-5">
-			<div class="row g-4">
-				<div class="col-lg-4">
-					<div class="footer-logo">
-						<h3 class="text-warning mb-3">EKDANT STUDIO</h3>
-						<p class="text-white-50">Developing premium, responsive, and incredibly fun mobile apps and games. Explore our creations on the Google Play Store.</p>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="footer-widget">
-						<h4 class="fw-title text-warning mb-3">Join Testing Community</h4>
-						<p class="text-white-50">Be the first to play and review. Sign up for our Android beta groups and discord servers to receive exclusive benefits.</p>
-						<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-outline-warning rounded-pill mt-2 px-4"><i class="fa fa-comments me-2"></i>Join Discord</a>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="footer-widget">
-						<h4 class="fw-title text-warning mb-3">Contact Developer</h4>
-						<p class="text-white-50">For inquiries, partnerships, review requests, or bug reports, feel free to contact us directly.</p>
-						<a href="contact.html" class="btn btn-warning rounded-pill mt-2 px-4 text-dark fw-bold">Contact Page</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Footer top section end -->
-
-
-	<!-- Footer section -->
-	<footer class="footer-section bg-black text-center py-4 border-top border-warning">
-		<div class="container">
-			<ul class="list-inline mb-3">
-				<li class="list-inline-item mx-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
-				<li class="list-inline-item mx-2"><a href="games.html" class="text-white text-decoration-none">Games</a></li>
-				<li class="list-inline-item mx-2"><a href="apps.html" class="text-white text-decoration-none">Apps</a></li>
-				<li class="list-inline-item mx-2"><a href="streams.html" class="text-white text-decoration-none">YouTube & Streams</a></li>
-				<li class="list-inline-item mx-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
-			</ul>
-			<p class="copyright text-white-50 mb-0">
-				&copy; <script>document.write(new Date().getFullYear());</script> Ekdant Studio. All rights reserved.
-			</p>
-		</div>
-	</footer>
-	<!-- Footer section end -->
+	<!-- Shared Footer Placeholder -->
+	<div id="footer-placeholder"></div>
 
 
 	<!--====== Javascripts & Jquery ======-->

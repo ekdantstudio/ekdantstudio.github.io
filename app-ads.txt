@@ -1,0 +1,3 @@
+# Ekdant Studio Authorized Digital Sellers
+# Replace 'your-publisher-id' with your actual Google AdMob/AdSense publisher ID
+google.com, pub-your-publisher-id, DIRECT, f08c47fec0942fa0

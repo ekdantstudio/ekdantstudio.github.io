@@ -1,0 +1,21 @@
+{
+  "name": "Ekdant Studio",
+  "short_name": "Ekdant",
+  "description": "High-quality Android apps and games.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#070809",
+  "theme_color": "#ffaa00",
+  "icons": [
+    {
+      "src": "img/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "img/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

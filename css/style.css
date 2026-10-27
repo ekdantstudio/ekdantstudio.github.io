@@ -9,15 +9,16 @@
 /* Template default CSS
 /*---------------------------*/
 
+/* Updated variables */
 :root {
 	--font-primary: 'Inter', sans-serif;
 	--font-title: 'Orbitron', sans-serif;
 	--color-bg-dark: #070809;
-	--color-bg-card: rgba(18, 20, 23, 0.65);
+	--color-bg-card: rgba(18, 20, 23, 0.75);
 	--color-accent-amber: #ffaa00;
 	--color-accent-cyan: #00ffcc;
-	--border-glass: 1px solid rgba(255, 255, 255, 0.08);
-	--shadow-glow: 0 0 20px rgba(255, 170, 0, 0.25);
+	--border-glass: 1px solid rgba(255, 255, 255, 0.12);
+	--shadow-glow: 0 0 25px rgba(255, 170, 0, 0.3);
 }
 
 html,
@@ -1717,10 +1718,25 @@ ol {
 	padding: 60px 0 !important;
 }
 
-.hero-slider .hs-item {
-	height: 440px !important;
+/* Animation: Fade Up Reveal */
+.reveal-item {
+	opacity: 0;
+	transform: translateY(30px);
+	transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
 }
 
-.hero-slider .hs-item .hs-text {
-	padding-top: 100px !important;
+.reveal-active {
+	opacity: 1;
+	transform: translateY(0);
+}
+
+/* Fix Hero Slider Height for AAA look */
+.hero-section, .hero-slider, .hs-item {
+	height: 650px !important;
+}
+
+@media (max-width: 768px) {
+	.hero-section, .hero-slider, .hs-item {
+		height: 500px !important;
+	}
 }

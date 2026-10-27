@@ -1,99 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Focus Timer | Ekdant Studio</title>
+	<title>Project Details | Ekdant Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Explore Focus Timer. Details, screenshots, productivity features, and official Google Play Store links.">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<!-- Favicon -->
 	<link href="img/favicon.ico" rel="shortcut icon" />
-
-	<!-- Google Fonts -->
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-
-	<!-- Stylesheets -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css" />
-	<link rel="stylesheet" href="css/owl.carousel.css" />
-	<link rel="stylesheet" href="css/style.css" />
 	<link rel="stylesheet" href="css/animate.css" />
+	<link rel="stylesheet" href="css/style.css?v=1.3" />
 </head>
 <body>
-	<!-- Page Preloder -->
-	<div id="preloder">
-		<div class="loader"></div>
-	</div>
+	<div id="preloder"><div class="loader"></div></div>
+	<div id="header-placeholder"></div>
 
-	<!-- Header section -->
-	<header class="header-section navbar navbar-expand-lg navbar-dark p-0">
-		<div class="container py-2">
-			<!-- logo -->
-			<a class="site-logo navbar-brand d-flex align-items-center logo-container" href="index.html">
-				<img src="img/logo.png" alt="Ekdant Studio Logo">
-				<span style="font-weight: 800; font-size: 16px; color: #ffb320; letter-spacing: 1px; font-family: var(--font-title);">EKDANT STUDIO</span>
-			</a>
-			<!-- responsive toggler -->
-			<button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
-				<span class="fa fa-bars text-white fs-3"></span>
-			</button>
-			<!-- site menu -->
-			<div class="collapse navbar-collapse justify-content-end" id="mainNavbar">
-				<ul class="navbar-nav align-items-center">
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="index.html">Home</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="games.html">Games</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium active" href="apps.html">Apps</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="streams.html">YouTube & Streams</a></li>
-					<li class="nav-item"><a class="nav-link text-white px-3 py-2 fw-medium" href="contact.html">Contact</a></li>
-				</ul>
-				<div class="d-flex align-items-center ms-lg-3 my-2 my-lg-0">
-					<a href="https://discord.gg/your-discord-link" target="_blank" class="header-social-link discord" title="Join our Discord">
-						<i class="fa fa-comments"></i>
-					</a>
-					<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="header-social-link playstore" title="PlayStore Publisher Page">
-						<i class="fa fa-android"></i>
-					</a>
-					<a href="https://youtube.com/@ekdantstudio" target="_blank" class="header-social-link youtube" title="YouTube Channel">
-						<i class="fa fa-youtube-play"></i>
-					</a>
-				</div>
-			</div>
-		</div>
-	</header>
-	<!-- Header section end -->
-
-	<!-- Announcements section -->
-	<div class="latest-news-section">
-		<div class="ln-title">Announcements</div>
-		<div class="news-ticker">
-			<div class="news-ticker-contant">
-				<div class="nt-item"><span class="new">new</span>New project beta starts this Friday! Join Discord for details. </div>
-				<div class="nt-item"><span class="strategy">update</span>Game v1.0.4 patch released on Play Store. Fixes performance on older Android versions. </div>
-				<div class="nt-item"><span class="racing">featured</span>Check out our latest Dev Stream on YouTube for sneak peeks. </div>
-			</div>
-		</div>
-	</div>
-	<!-- Announcements section end -->
-
-	<!-- App Hero Banner -->
-	<section class="page-info-section set-bg" data-setbg="img/recent-game/3.jpg" style="min-height: 480px; display: flex; align-items: center; position: relative;">
-		<div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(7,8,9,0.4) 0%, rgba(7,8,9,0.95) 100%);"></div>
+	<!-- Cinematic Game Hero Banner -->
+	<section id="proj-hero-bg" class="page-info-section set-bg" data-setbg="" style="min-height: 550px; display: flex; align-items: center; position: relative;">
+		<div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(7,8,9,0.3) 0%, rgba(7,8,9,0.9) 100%);"></div>
 		<div class="pi-content position-relative z-1 w-100">
 			<div class="container">
 				<div class="row align-items-center">
 					<div class="col-lg-8 text-white">
-						<span class="badge bg-info mb-3 font-title text-dark" style="letter-spacing: 2px; font-weight: 700;">PRODUCTIVITY TOOL</span>
-						<h1 class="display-3 fw-bold mb-3" style="font-family: var(--font-title); text-shadow: 0 4px 15px rgba(0,0,0,0.5);">Ekdant Focus Timer</h1>
+						<span class="badge bg-danger mb-3 font-title" style="letter-spacing: 2px;">AAA PROJECT</span>
+						<h1 id="proj-title" class="display-3 fw-bold mb-3" style="font-family: var(--font-title); text-shadow: 0 4px 15px rgba(0,0,0,0.5);">Loading...</h1>
 						<div class="d-flex align-items-center gap-3 mb-4">
-							<span class="text-warning fs-5"><i class="fa fa-star"></i> 4.9 / 5 Rating</span>
+							<span id="proj-rating" class="text-warning fs-5"></span>
 							<span class="text-white-50">|</span>
-							<span class="text-white-50"><i class="fa fa-download"></i> 50K+ Downloads</span>
+							<span id="proj-downloads" class="text-white-50"></span>
 						</div>
-						<p class="lead text-white-50 mb-4" style="max-width: 650px;">A minimalist pomodoro productivity app designed to keep you focused, monitor flow state, and keep detailed task logs. Maximize efficiency completely offline.</p>
+						<p id="proj-tagline" class="lead text-white-50 mb-4" style="max-width: 650px;"></p>
 						<div class="d-flex flex-wrap gap-3">
-							<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="aaa-btn-primary px-5 py-3 fs-6">
-								<i class="fa fa-android fs-5 me-2"></i>Get on PlayStore
+							<a id="proj-play-link" href="#" target="_blank">
+								<img src="img/google-play-badge.png" alt="Download on Play Store" style="height: 50px;">
 							</a>
-							<a href="#features" class="aaa-btn-outline px-5 py-3 fs-6">Learn Features</a>
 						</div>
 					</div>
 				</div>
@@ -101,155 +41,58 @@
 		</div>
 	</section>
 
-	<!-- App Showcase Details -->
-	<section id="features" class="page-section spad text-white">
+	<section class="page-section spad text-white">
 		<div class="container">
 			<div class="row g-5">
-				<!-- Features & Description -->
 				<div class="col-lg-8">
-					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">Core Application Utilities</h3>
-					<p class="text-white-50 mb-4">Focus Timer integrates seamlessly into your daily development or learning flow. Use standard interval settings, structure custom distraction blocks, and log focus metrics directly into local SQLite storage to preserve maximum user sovereignty.</p>
+					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">Gameplay & Features</h3>
+					<div id="proj-features" class="row">
+						<!-- Dynamic -->
+					</div>
 
-					<div class="row g-4 mb-5">
-						<!-- Feature Item 1 -->
-						<div class="col-12">
-							<div class="spec-box glass-card d-flex align-items-start gap-3">
-								<i class="fa fa-shield text-warning fs-3 mt-1"></i>
-								<div>
-									<h5 class="text-white">Strict Privacy & Security</h5>
-									<p class="text-white-50 mb-0 small">No telemetry, trackers, or cloud syncing. Your tasks, durations, and focus history are encrypted locally on your Android device.</p>
-								</div>
-							</div>
-						</div>
-						<!-- Feature Item 2 -->
-						<div class="col-12">
-							<div class="spec-box glass-card d-flex align-items-start gap-3">
-								<i class="fa fa-sliders text-warning fs-3 mt-1"></i>
-								<div>
-									<h5 class="text-white">Fully Customizable Intervals</h5>
-									<p class="text-white-50 mb-0 small">Configure work duration, short breaks, and long breaks to fit your individual productivity cycles and flow states.</p>
-								</div>
-							</div>
-						</div>
-						<!-- Feature Item 3 -->
-						<div class="col-12">
-							<div class="spec-box glass-card d-flex align-items-start gap-3">
-								<i class="fa fa-bar-chart text-warning fs-3 mt-1"></i>
-								<div>
-									<h5 class="text-white">Deep-Dive Analytics</h5>
-									<p class="text-white-50 mb-0 small">Observe historical metrics like daily focused hours, task-wise distribution, and monthly streaks with beautiful local vector charts.</p>
-								</div>
-							</div>
+					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">Screenshots & Trailers</h3>
+					<div class="glass-card p-3 mb-4">
+						<div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+							<iframe id="proj-trailer" src="" title="Gameplay Trailer" allowfullscreen></iframe>
 						</div>
 					</div>
 
-					<!-- Visual Portraits Showcase -->
-					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">App Interface Screenshots</h3>
-					<div class="row g-3 mb-5">
-						<div class="col-sm-4">
-							<div class="glass-card p-2 text-center">
-								<img src="img/recent-game/3.jpg" alt="Focus Timer Screen 1" class="rounded-3 img-fluid">
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="glass-card p-2 text-center">
-								<img src="img/recent-game/4.jpg" alt="Focus Timer Screen 2" class="rounded-3 img-fluid">
-							</div>
-						</div>
-						<div class="col-sm-4">
-							<div class="glass-card p-2 text-center">
-								<img src="img/recent-game/5.jpg" alt="Focus Timer Screen 3" class="rounded-3 img-fluid">
-							</div>
-						</div>
+					<div id="proj-screenshots" class="row g-3">
+						<!-- Dynamic -->
 					</div>
 				</div>
 
-				<!-- Sidebar Specs -->
 				<div class="col-lg-4">
 					<div class="glass-card p-4">
-						<h4 class="text-warning mb-4 text-center">App Info</h4>
+						<h4 class="text-warning mb-4 text-center">Tech Specs</h4>
 						<ul class="list-unstyled mb-4">
 							<li class="pb-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Developer:</span>
-								<strong>Ekdant Studio</strong>
+								<span class="text-white-50">Publisher:</span><strong>Ekdant Studio</strong>
 							</li>
 							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Category:</span>
-								<strong>Productivity</strong>
+								<span class="text-white-50">Platform:</span><strong>Android</strong>
 							</li>
 							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">File Size:</span>
-								<strong>12 MB</strong>
+								<span class="text-white-50">Version:</span><strong id="spec-version"></strong>
 							</li>
 							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Price:</span>
-								<strong>Ad-free / Free</strong>
+								<span class="text-white-50">Size:</span><strong id="spec-size"></strong>
 							</li>
 							<li class="pt-3 d-flex justify-content-between">
-								<span class="text-white-50">Requires:</span>
-								<strong>Android 8.0+</strong>
+								<span class="text-white-50">Requirements:</span><strong id="spec-req"></strong>
 							</li>
 						</ul>
-						<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="aaa-btn-primary w-100 text-center">
-							<i class="fa fa-android me-2"></i>Download App
-						</a>
 					</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- Footer top section -->
-	<section class="footer-top-section text-white bg-dark">
-		<div class="container py-5">
-			<div class="row g-4">
-				<div class="col-lg-4">
-					<div class="footer-logo">
-						<h3 class="text-warning mb-3">EKDANT STUDIO</h3>
-						<p class="text-white-50">Developing premium, responsive, and incredibly fun mobile apps and games. Explore our creations on the Google Play Store.</p>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="footer-widget">
-						<h4 class="fw-title text-warning mb-3">Join Testing Community</h4>
-						<p class="text-white-50">Be the first to play and review. Sign up for our Android beta groups and discord servers to receive exclusive benefits.</p>
-						<a href="https://discord.gg/your-discord-link" target="_blank" class="btn btn-outline-warning rounded-pill mt-2 px-4"><i class="fa fa-comments me-2"></i>Join Discord</a>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="footer-widget">
-						<h4 class="fw-title text-warning mb-3">Contact Developer</h4>
-						<p class="text-white-50">For inquiries, partnerships, review requests, or bug reports, feel free to contact us directly.</p>
-						<a href="contact.html" class="btn btn-warning rounded-pill mt-2 px-4 text-dark fw-bold">Contact Page</a>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Footer top section end -->
-
-	<!-- Footer section -->
-	<footer class="footer-section bg-black text-center py-4 border-top border-warning">
-		<div class="container">
-			<ul class="list-inline mb-3">
-				<li class="list-inline-item mx-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
-				<li class="list-inline-item mx-2"><a href="games.html" class="text-white text-decoration-none">Games</a></li>
-				<li class="list-inline-item mx-2"><a href="apps.html" class="text-white text-decoration-none">Apps</a></li>
-				<li class="list-inline-item mx-2"><a href="streams.html" class="text-white text-decoration-none">YouTube & Streams</a></li>
-				<li class="list-inline-item mx-2"><a href="contact.html" class="text-white text-decoration-none">Contact</a></li>
-			</ul>
-			<p class="copyright text-white-50 mb-0">
-				&copy; <script>document.write(new Date().getFullYear());</script> Ekdant Studio. All rights reserved.
-			</p>
-		</div>
-	</footer>
-	<!-- Footer section end -->
-
-	<!--====== Javascripts & Jquery ======-->
+	<div id="footer-placeholder"></div>
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="js/owl.carousel.min.js"></script>
 	<script src="js/jquery.marquee.min.js"></script>
-	<script src="js/main.js"></script>
+	<script src="js/main.js?v=1.5"></script>
 </body>
 </html>
