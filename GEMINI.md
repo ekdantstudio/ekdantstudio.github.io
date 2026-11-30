@@ -1,0 +1,6 @@
+# Ekdant Studio Website — Project Rules
+- Architecture: Static GitHub Pages site (`ekdantstudio.github.io`) using HTML5, Bootstrap 5.3.3, jQuery, `css/style.css`, `js/main.js`, shared `components/`, and a data-driven catalog in `projects.json` rendered via `game.html?id=<id>`.
+- Catalog & Store Targets: Primary store is **Google Play Store** (`playstore`), with **Steam** (`steam`) support for PC/cross-platform titles. Hide or mark Steam CTAs as "Coming Soon / Wishlist" when `steam` is empty or generic.
+- Placeholder Awareness: The site currently contains placeholders (`pub-0000000000000000` in `app-ads.txt`, `jNQXAC9IVRw` trailer IDs, generic `store.steampowered.com` / developer URLs, and stock `img/recent-game/*` images). Never fabricate live store metrics, ratings, or publisher IDs; flag remaining placeholders before release.
+- Play Store & Steam Compliance: Keep `app-ads.txt` at root for AdMob verification, maintain per-app privacy/support pages under `apps/<id>/`, and keep `sitemap.xml`, `robots.txt`, and Open Graph meta tags accurate.
+- Verification: Run `python "C:\Users\Singh\.agents\skills\ekdant-studio-web\scripts\validate_site.py" --site-dir "D:\Projects\github\ekdantstudio.github.io"` after edits to validate `projects.json`, local asset paths, and placeholder status.
