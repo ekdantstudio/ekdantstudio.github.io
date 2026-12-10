@@ -11,6 +11,7 @@
     main { max-width: 820px; margin: 0 auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 28px; }
     h1 { margin-top: 0; font-size: 1.9rem; color: #fff; }
     h2 { margin-top: 28px; font-size: 1.25rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { margin-top: 20px; font-size: 1.05rem; color: #fff; }
     p, li { color: var(--text); }
     .meta { background: rgba(15, 23, 42, 0.6); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; font-size: 0.95rem; color: var(--muted); margin-bottom: 24px; }
     .meta strong { color: #fff; }
@@ -24,7 +25,7 @@
     <h1>Privacy Policy for Fruitopia Quest</h1>
     <div class="meta">
       <strong>Effective Date:</strong> November 17, 2026 &nbsp;|&nbsp;
-      <strong>Last Updated:</strong> December 8, 2026<br>
+      <strong>Last Updated:</strong> December 10, 2026<br>
       <strong>Developer:</strong> Ekdant Studio (Personal Account)<br>
       <strong>Support Email:</strong> <a href="mailto:ekdant.studio@gmail.com">ekdant.studio@gmail.com</a><br>
       <strong>Website:</strong> <a href="https://ekdantstudio.github.io/index.html">https://ekdantstudio.github.io/index.html</a><br>
@@ -58,8 +59,14 @@
       <li><strong>Google User Messaging Platform (UMP) &amp; Ad Privacy Choices:</strong> On launch, Google UMP checks regional consent requirements (such as in the EEA, UK, and Switzerland). Where required, a consent form is presented before ad requests are made, and you can review or withdraw your ad personalization choices at any time via <strong>Settings &rarr; Ad Privacy Choices</strong> inside the Game (or via Android <strong>Settings &rarr; Privacy &rarr; Ads</strong>).</li>
       <li><strong>Google Play Billing (<code>GodotGooglePlayBilling</code>):</strong> Optional in-app purchases (consumable coin, diamond, and booster packs, and non-consumable <code>remove_ads</code> / <code>starter_pro_bundle</code> entitlements) are processed exclusively by Google Play. Ekdant Studio receives purchase tokens and entitlement status from Google Play to unlock items and support purchase restoration, but never receives your payment card or financial credentials.</li>
       <li><strong>Google Play Services / Google Play Console:</strong> Standard platform crash/ANR diagnostics, Android OS version, and device model telemetry provided to developers in aggregated/anonymized form.</li>
-      <li><strong>Remote Configuration &amp; Connectivity Check:</strong> On launch, the Game performs non-personalized HTTPS <code>GET</code> requests to <code>https://payload.ekdant-studio.workers.dev/fruitopia.json</code> (Cloudflare Workers) to load gameplay balancing, update notices, and ad-frequency limits, and may query <code>https://connectivitycheck.gstatic.com/generate_204</code> to diagnose offline vs. blocked network states. Standard transient HTTP metadata (such as IP address) is processed by Cloudflare/Google to deliver the response.</li>
     </ul>
+
+    <h3>Remote Configuration and Network Connectivity</h3>
+    <p>Fruitopia Quest uses third-party network services to support game functionality.</p>
+    <p><strong>Remote Configuration:</strong> The game contacts a Cloudflare-hosted service to retrieve configuration updates, including maintenance notices, optional game updates, gameplay settings and available app information. This request is made when the game launches. If the service is unavailable, the game uses locally cached or bundled configuration.</p>
+    <p><strong>Network Connectivity Checks:</strong> If the remote configuration service cannot be reached, the game may contact Google's connectivity-check service to help determine whether an internet connection is available or whether access to the configuration service may be restricted.</p>
+    <p>When these requests are made, the relevant service providers may receive technical network information, such as the device's IP address, request metadata and connection information, as part of processing the requests.</p>
+    <p>These services support game functionality and connectivity diagnostics. The game does not use these requests to create a personal advertising profile. Data handling and retention by these service providers are governed by their respective privacy policies.</p>
     <p>Third-Party Privacy References:</p>
     <ul>
       <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a></li>
