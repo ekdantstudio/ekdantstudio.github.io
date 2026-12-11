@@ -1,149 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Apps & Games | Ekdant Studio</title>
+	<title>Apps &amp; Games | Ekdant Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Explore Android Apps and Games by Ekdant Studio. View features, ratings, download links on the Google Play Store, and join our beta testing channels.">
+	<meta name="description" content="Explore Android Apps and Games by Ekdant Studio. View features, download links on the Google Play Store, and join our beta testing channels.">
 	<meta name="keywords" content="ekdant studio apps, android games, android utilities, play store downloads, app reviews">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#070809">
+	<meta name="theme-color" content="#07080b">
 	<meta name="color-scheme" content="dark light">
 	<meta name="darkreader-lock">
+	<link rel="canonical" href="https://ekdantstudio.github.io/review.html">
 	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
 
-	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://ekdantstudio.github.io/review.html">
-	<meta property="og:title" content="Apps & Games | Ekdant Studio">
+	<meta property="og:title" content="Apps &amp; Games | Ekdant Studio">
 	<meta property="og:description" content="Explore Android Apps and Games by Ekdant Studio.">
 	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
 
-	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="https://ekdantstudio.github.io/review.html">
-	<meta property="twitter:title" content="Apps & Games | Ekdant Studio">
-	<meta property="twitter:description" content="Explore Android Apps and Games by Ekdant Studio.">
-	<meta property="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://ekdantstudio.github.io/review.html">
+	<meta name="twitter:title" content="Apps &amp; Games | Ekdant Studio">
+	<meta name="twitter:description" content="Explore Android Apps and Games by Ekdant Studio. View features, download links on the Google Play Store, and join our beta testing channels.">
+	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
 
-	<!-- Favicon -->
-	<link href="img/favicon.ico" rel="shortcut icon"/>
-
-	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
-
-	<!-- Stylesheets -->
+	<link href="img/favicon.ico" rel="shortcut icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="css/font-awesome.min.css"/>
-	<link rel="stylesheet" href="css/owl.carousel.css"/>
-	<link rel="stylesheet" href="css/animate.css"/>
-	<link rel="stylesheet" href="css/style.css?v=2.0"/>
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 <body>
-	<!-- Page Preloder -->
-	<div id="preloder">
-		<div class="loader"></div>
-	</div>
-
-	<!-- Shared Header Placeholder -->
+	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
-
-	<!-- Page info section -->
-	<section class="page-info-section set-bg" data-setbg="img/page-top-bg/3.jpg">
-		<div class="pi-content">
-			<div class="container">
-				<div class="row">
-					<div class="col-xl-5 col-lg-6 text-white">
-						<h2>Apps & Games</h2>
-						<p>Discover our range of premium mobile games and high-utility Android apps. Built with performance, accessibility, and fun in mind.</p>
+	<main id="main-content">
+		<section class="page-info-section set-bg" data-setbg="img/page-top-bg/3.jpg">
+			<div class="pi-content">
+				<div class="container">
+					<div class="row">
+						<div class="col-xl-7 col-lg-8">
+							<h1>All Apps &amp; Games</h1>
+							<p>Discover our range of mobile games and high-utility Android apps built with performance, accessibility, and privacy in mind.</p>
+						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-	<!-- Page info section -->
+		</section>
 
-
-	<!-- Page section -->
-	<section class="page-section review-page spad">
-		<div class="container">
-			<div class="project-tabs">
-				<button class="project-tab-btn active" onclick="filterProjects('all', event)">All Projects</button>
-				<button class="project-tab-btn" onclick="filterProjects('game', event)">Android Games</button>
-				<button class="project-tab-btn" onclick="filterProjects('app', event)">Android Apps</button>
+		<section class="page-section spad">
+			<div class="container">
+				<div class="project-tabs" role="tablist" aria-label="Filter projects by category">
+					<button type="button" role="tab" aria-selected="true" class="project-tab-btn active" data-filter="all" onclick="filterProjects('all', event)">All Projects</button>
+					<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="game" onclick="filterProjects('game', event)">Games</button>
+					<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="app" onclick="filterProjects('app', event)">Apps</button>
+				</div>
+				<div id="dynamic-project-list" class="row g-4"></div>
 			</div>
-			
-			<div id="dynamic-project-list" class="row g-4">
-				<!-- Dynamically populated by main.js -->
-			</div>
-		</div>
-	</section>
-	<!-- Page section end -->
+		</section>
+	</main>
 
-
-	<!-- Shared Footer Placeholder -->
 	<div id="footer-placeholder"></div>
 
-
-	<!--====== Javascripts & Jquery ======-->
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="js/owl.carousel.min.js"></script>
-	<script src="js/jquery.marquee.min.js"></script>
-	<script src="js/main.js"></script>
-	
+	<script src="js/main.js?v=3.0"></script>
 	<script>
 		function filterProjects(category, triggerEvent) {
-			// Update active tab button style
 			const buttons = document.querySelectorAll('.project-tab-btn');
 			buttons.forEach(btn => {
-				btn.classList.remove('active');
-				if (category === 'all' && btn.textContent.toLowerCase().includes('all')) btn.classList.add('active');
-				if (category === 'game' && btn.textContent.toLowerCase().includes('game')) btn.classList.add('active');
-				if (category === 'app' && btn.textContent.toLowerCase().includes('app')) btn.classList.add('active');
+				const isActive = btn.dataset.filter === category;
+				btn.classList.toggle('active', isActive);
+				btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
 			});
 			if (triggerEvent && triggerEvent.currentTarget) {
-				buttons.forEach(btn => btn.classList.remove('active'));
 				triggerEvent.currentTarget.classList.add('active');
+				triggerEvent.currentTarget.setAttribute('aria-selected', 'true');
 			}
-
-			// Highlight navbar active link
-			const navGames = document.getElementById('nav-games');
-			const navApps = document.getElementById('nav-apps');
-			if (navGames && navApps) {
-				navGames.classList.remove('active');
-				navApps.classList.remove('active');
-				if (category === 'game') navGames.classList.add('active');
-				if (category === 'app') navApps.classList.add('active');
-			}
-
-			// Filter cards
 			const items = document.querySelectorAll('.project-item');
 			items.forEach(item => {
-				if (category === 'all') {
-					item.style.display = 'block';
-				} else if (item.classList.contains(category)) {
-					item.style.display = 'block';
-				} else {
-					item.style.display = 'none';
-				}
+				item.style.display = (category === 'all' || item.classList.contains(category)) ? '' : 'none';
 			});
 		}
 
-		function handleHashChange() {
-			const hash = window.location.hash;
-			if (hash === '#games') {
-				filterProjects('game');
-			} else if (hash === '#apps') {
-				filterProjects('app');
-			} else {
-				filterProjects('all');
+		document.querySelector('.project-tabs')?.addEventListener('keydown', function (e) {
+			const tabs = Array.from(this.querySelectorAll('[role="tab"]'));
+			const idx = tabs.indexOf(document.activeElement);
+			if (idx === -1) return;
+			if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+				e.preventDefault();
+				const next = e.key === 'ArrowRight' ? (idx + 1) % tabs.length : (idx - 1 + tabs.length) % tabs.length;
+				tabs[next].focus();
+				tabs[next].click();
 			}
-		}
+		});
 
-		window.addEventListener('hashchange', handleHashChange);
-		window.addEventListener('DOMContentLoaded', handleHashChange);
-		handleHashChange();
+		window.applyProjectHashFilter = function () {
+			const hash = window.location.hash;
+			if (hash === '#games') filterProjects('game');
+			else if (hash === '#apps') filterProjects('app');
+			else filterProjects('all');
+		};
+
+		window.addEventListener('hashchange', window.applyProjectHashFilter);
+		window.addEventListener('DOMContentLoaded', window.applyProjectHashFilter);
 	</script>
 </body>
 </html>

@@ -1,288 +1,277 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Ekdant Studio | Indie Game Developer</title>
+	<title>Ekdant Studio | Indie Game &amp; App Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Ekdant Studio - Independent mobile and PC game developer. Crafting high-fidelity games for Google Play and Steam. Explore upcoming games, join beta testing, and connect on Discord.">
+	<meta name="description" content="Ekdant Studio - Independent mobile and PC game developer. Crafting high-fidelity games for Google Play and Steam alongside privacy-first Android utilities.">
 	<meta name="keywords" content="ekdant studio, indie game developer, android games, steam games, mobile games, beta testing, play store, discord">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#070809">
+	<meta name="theme-color" content="#07080b">
 	<meta name="color-scheme" content="dark light">
 	<meta name="darkreader-lock">
+	<link rel="canonical" href="https://ekdantstudio.github.io/">
+	<link rel="manifest" href="manifest.json">
 	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
 
 	<!-- Open Graph / Facebook -->
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://ekdantstudio.github.io/">
-	<meta property="og:title" content="Ekdant Studio | Indie Game Developer">
-	<meta property="og:description" content="Independent mobile & PC game developer. Upcoming releases on Google Play and Steam.">
+	<meta property="og:title" content="Ekdant Studio | Indie Game &amp; App Studio">
+	<meta property="og:description" content="Independent mobile &amp; PC game developer. Upcoming releases on Google Play and Steam.">
 	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
 
 	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="https://ekdantstudio.github.io/">
-	<meta property="twitter:title" content="Ekdant Studio | Indie Game Developer">
-	<meta property="twitter:description" content="Independent game developer crafting responsive mobile and PC games.">
-	<meta property="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://ekdantstudio.github.io/">
+	<meta name="twitter:title" content="Ekdant Studio | Indie Game &amp; App Studio">
+	<meta name="twitter:description" content="Independent game developer crafting responsive mobile and PC games.">
+	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+
+	<!-- Structured Data -->
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		"name": "Ekdant Studio",
+		"url": "https://ekdantstudio.github.io/",
+		"logo": "https://ekdantstudio.github.io/img/logo.png",
+		"sameAs": [
+			"https://play.google.com/store/apps/developer?id=Ekdant+Studio",
+			"https://youtube.com/@theshowngaming",
+			"https://discord.gg/K7feFtvbF"
+		]
+	}
+	</script>
 
 	<!-- Favicon -->
-	<link href="img/favicon.ico" rel="shortcut icon"/>
+	<link href="img/favicon.ico" rel="shortcut icon">
 
 	<!-- Google Fonts -->
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 
 	<!-- Stylesheets -->
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="css/font-awesome.min.css"/>
-	<link rel="stylesheet" href="css/owl.carousel.css"/>
-	<link rel="stylesheet" href="css/animate.css"/>
-	<link rel="stylesheet" href="css/style.css?v=2.0"/>
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/owl.carousel.css">
+	<link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 <body>
-	<!-- Page Preloder -->
-	<div id="preloder">
-		<div class="loader"></div>
-	</div>
-
-	<!-- Shared Header Placeholder -->
+	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
-
-	<!-- Hero section -->
-	<section class="hero-section">
-		<div class="hero-slider owl-carousel">
-			<div class="hs-item set-bg" data-setbg="img/slider-1.jpg">
-				<div class="hs-text">
-					<div class="container">
-						<h2>Indie Game Studio <span>Ekdant Studio</span></h2>
-						<p>Crafting high-fidelity, responsive mobile & PC games.<br>Launching soon on Google Play Store and Steam. Explore our upcoming titles and join the community!</p>
-						<div class="d-flex flex-wrap gap-3 mt-4 align-items-center">
-							<a href="games.html" class="site-btn">Upcoming Games</a>
-							<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" class="btn btn-dark d-inline-flex align-items-center rounded-pill px-4 py-2 text-white border border-secondary">
-								<i class="fa fa-android fs-4 me-2 text-success"></i>
-								<div class="text-start">
-									<small class="d-block text-muted" style="font-size: 8px; text-transform: uppercase; line-height: 1;">Publisher</small>
-									<span class="d-block fw-bold" style="font-size: 13px; line-height: 1;">Google Play</span>
-								</div>
-							</a>
-							<a href="https://store.steampowered.com" target="_blank" class="btn btn-dark d-inline-flex align-items-center rounded-pill px-4 py-2 text-white border border-secondary">
-								<i class="fa fa-steam fs-4 me-2 text-info"></i>
-								<div class="text-start">
-									<small class="d-block text-muted" style="font-size: 8px; text-transform: uppercase; line-height: 1;">Wishlist</small>
-									<span class="d-block fw-bold" style="font-size: 13px; line-height: 1;">Steam Store</span>
-								</div>
-							</a>
+	<main id="main-content">
+		<!-- Hero section -->
+		<section class="hero-section">
+			<div class="hero-slider owl-carousel">
+				<div class="hs-item set-bg" data-setbg="img/slider-1.jpg">
+					<div class="hs-text">
+						<div class="container">
+							<h1>Indie Game Studio <span>Ekdant Studio</span></h1>
+							<p>Crafting high-fidelity, responsive mobile &amp; PC games. Launching soon on Google Play Store and Steam. Explore our upcoming titles and join the community!</p>
+							<div class="d-flex flex-wrap gap-3 mt-4 align-items-center">
+								<a href="games.html" class="site-btn">Upcoming Games</a>
+								<a href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" rel="noopener noreferrer" class="store-pill-btn px-4 py-2">
+									<i class="fa fa-android fs-5 text-success" aria-hidden="true"></i>
+									<span>Google Play</span>
+								</a>
+								<a href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer" class="store-pill-btn is-wishlist px-4 py-2 text-white">
+									<i class="fa fa-steam fs-5 text-info" aria-hidden="true"></i>
+									<span>Steam Store</span>
+								</a>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="hs-item set-bg" data-setbg="img/slider-2.jpg">
+					<div class="hs-text">
+						<div class="container">
+							<h2>Join Closed <span>Beta Testing</span></h2>
+							<p>Get exclusive early APK access to our unreleased games. Test server loads, provide developer feedback, and unlock special Discord reviewer badges.</p>
+							<div class="d-flex flex-wrap gap-3 mt-4 align-items-center">
+								<a href="#beta-testing" class="site-btn">Join Testing Program</a>
+								<a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer" class="btn btn-primary d-inline-flex align-items-center rounded-pill px-4 py-2 text-white border-0 fw-semibold" style="background-color: #5865F2; min-height: 42px;">
+									<i class="fa fa-comments me-2" aria-hidden="true"></i>
+									<span>Join Discord</span>
+								</a>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-			<div class="hs-item set-bg" data-setbg="img/slider-2.jpg">
-				<div class="hs-text">
-					<div class="container">
-						<h2>Join Closed <span>Beta Testing</span></h2>
-						<p>Get exclusive early APK access to our unreleased games.<br>Test server loads, provide developer feedback, and unlock special Discord reviewer badges.</p>
-						<div class="d-flex flex-wrap gap-3 mt-4">
-							<a href="#beta-testing" class="site-btn">Join Testing Program</a>
-							<a href="https://discord.gg/K7feFtvbF" target="_blank" class="btn btn-primary d-inline-flex align-items-center rounded-pill px-4 py-2 text-white border-0" style="background-color: #5865F2;">
-								<i class="fa fa-comments fs-4 me-2"></i>
-								<div class="text-start">
-									<small class="d-block" style="font-size: 8px; text-transform: uppercase; line-height: 1;">Connect on</small>
-									<span class="d-block fw-bold" style="font-size: 13px; line-height: 1;">Discord</span>
-								</div>
-							</a>
+		</section>
+
+		<!-- Feature section -->
+		<section class="feature-section spad">
+			<div class="container">
+				<div class="row g-3">
+					<div class="col-lg-3 col-sm-6">
+						<div class="feature-item set-bg" data-setbg="img/features/1.jpg">
+							<span class="cata new">Action</span>
+							<div class="fi-content">
+								<h5><a href="games.html">Arcade &amp; Action Games</a></h5>
+								<p>High-speed action and neon runners built for 60FPS mobile performance.</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3 col-sm-6">
+						<div class="feature-item set-bg" data-setbg="img/features/2.jpg">
+							<span class="cata strategy">Simulators</span>
+							<div class="fi-content">
+								<h5><a href="games.html">Interstellar Simulators</a></h5>
+								<p>Gravity-defying space racers with procedural star system visuals.</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3 col-sm-6">
+						<div class="feature-item set-bg" data-setbg="img/features/3.jpg">
+							<span class="cata new">Testing</span>
+							<div class="fi-content">
+								<h5><a href="#beta-testing">Closed Beta Testing</a></h5>
+								<p>Participate in testing programs and preview upcoming releases early.</p>
+							</div>
+						</div>
+					</div>
+					<div class="col-lg-3 col-sm-6">
+						<div class="feature-item set-bg" data-setbg="img/features/4.jpg">
+							<span class="cata racing">Community</span>
+							<div class="fi-content">
+								<h5><a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer">Discord Server</a></h5>
+								<p>Connect with devs, get beta build invites, and share feature requests.</p>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-	<!-- Hero section end -->
+		</section>
 
-	<!-- Feature section -->
-	<section class="feature-section spad">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-3 col-md-6 p-0">
-					<div class="feature-item set-bg" data-setbg="img/features/1.jpg">
-						<span class="cata new">Action</span>
-						<div class="fi-content text-white">
-							<h5><a href="games.html">Arcade & Action Games</a></h5>
-							<p>High-speed action and neon runners built for 60FPS mobile performance.</p>
-						</div>
-					</div>
+		<!-- Showcase Section -->
+		<section class="recent-game-section spad">
+			<div class="container">
+				<div class="section-title">
+					<div class="cata new">Upcoming</div>
+					<h2>Featured Game Projects</h2>
 				</div>
-				<div class="col-lg-3 col-md-6 p-0">
-					<div class="feature-item set-bg" data-setbg="img/features/2.jpg">
-						<span class="cata strategy">Simulators</span>
-						<div class="fi-content text-white">
-							<h5><a href="games.html">Interstellar Simulators</a></h5>
-							<p>Gravity-defying space racers with procedural star system visuals.</p>
-						</div>
-					</div>
+				<div id="dynamic-home-games" class="row g-4"></div>
+
+				<div class="my-5"></div>
+
+				<div class="section-title">
+					<div class="cata adventure">Utility</div>
+					<h2>Featured Android Utilities</h2>
 				</div>
-				<div class="col-lg-3 col-md-6 p-0">
-					<div class="feature-item set-bg" data-setbg="img/features/3.jpg">
-						<span class="cata new">Testing</span>
-						<div class="fi-content text-white">
-							<h5><a href="#beta-testing">Closed Beta Testing</a></h5>
-							<p>Participate in testing programs and preview upcoming releases early.</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-3 col-md-6 p-0">
-					<div class="feature-item set-bg" data-setbg="img/features/4.jpg">
-						<span class="cata racing">Community</span>
-						<div class="fi-content text-white">
-							<h5><a href="https://discord.gg/K7feFtvbF">Discord Server</a></h5>
-							<p>Connect with devs, get beta build invites, and share feature requests.</p>
-						</div>
-					</div>
+				<div id="dynamic-home-apps" class="row g-4"></div>
+
+				<div class="text-center mt-5">
+					<a href="review.html" class="aaa-btn-primary">View All Projects</a>
 				</div>
 			</div>
-		</div>
-	</section>
-	<!-- Feature section end -->
+		</section>
 
-
-	<!-- Showcase Section  -->
-	<section class="recent-game-section spad set-bg" data-setbg="img/recent-game-bg.png">
-		<div class="container">
-			<div class="section-title">
-				<div class="cata new">upcoming</div>
-				<h2>Featured Game Projects</h2>
-			</div>
-			<div id="dynamic-home-games" class="row g-4">
-				<!-- Dynamically populated by main.js -->
-			</div>
-
-			<!-- Divider / Accent -->
-			<div class="my-5 py-2"></div>
-
-			<div class="section-title">
-				<div class="cata adventure">utility</div>
-				<h2>Featured Android Utilities</h2>
-			</div>
-			<div id="dynamic-home-apps" class="row g-4">
-				<!-- Dynamically populated by main.js -->
-			</div>
-
-			<div class="text-center mt-5">
-				<a href="review.html" class="aaa-btn-primary">View All Projects</a>
-			</div>
-		</div>
-	</section>
-	<!-- Showcase Section end -->
-
-
-	<!-- Beta Testing Section -->
-	<section id="beta-testing" class="tournaments-section spad">
-		<div class="container">
-			<div class="tournament-title mb-5 text-center">Beta Tester & Early Access Program</div>
-			<div class="row g-4">
-				<div class="col-md-6">
-					<div class="tournament-item mb-0 h-100 d-flex flex-column justify-content-between">
-						<div>
-							<div class="ti-notic">Join Testing Community</div>
-							<div class="ti-content">
-								<div class="ti-text w-100 p-4">
+		<!-- Beta Testing Section -->
+		<section id="beta-testing" class="tournaments-section spad">
+			<div class="container">
+				<div class="text-center mb-5">
+					<span class="tournament-title">Beta Tester &amp; Early Access Program</span>
+				</div>
+				<div class="row g-4">
+					<div class="col-md-6">
+						<div class="tournament-item h-100 d-flex flex-column justify-content-between">
+							<div>
+								<div class="ti-notic">Join Testing Community</div>
+								<div class="p-4">
 									<h4>Become an Early Beta Tester</h4>
-									<p class="text-white-50 mt-2">Get direct access to our latest game builds before public launch. Help us fix performance issues, refine gameplay balance, and suggest new mechanics directly to our dev team.</p>
-									<ul class="mt-3 text-white">
-										<li><span class="text-warning">Target Platforms:</span> Android & Windows (Steam)</li>
-										<li><span class="text-warning">Enrollment Status:</span> Open Registration</li>
-										<li><span class="text-warning">Testing Distribution:</span> Google Play Closed Beta & Direct Discord APKs</li>
+									<p class="mt-2">Get direct access to our latest game builds before public launch. Help us fix performance issues, refine gameplay balance, and suggest new mechanics directly to our dev team.</p>
+									<ul class="mt-3 list-unstyled">
+										<li class="mb-2"><strong class="text-warning">Target Platforms:</strong> Android &amp; Windows (Steam)</li>
+										<li class="mb-2"><strong class="text-warning">Enrollment Status:</strong> Open Registration</li>
+										<li><strong class="text-warning">Distribution:</strong> Google Play Closed Beta &amp; Discord APKs</li>
 									</ul>
 								</div>
 							</div>
-						</div>
-						<div class="p-4 pt-0">
-							<a href="https://discord.gg/K7feFtvbF" target="_blank" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">Sign Up via Discord</a>
+							<div class="p-4 pt-0">
+								<a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer" class="btn btn-warning rounded-pill px-4 text-dark fw-bold">Sign Up via Discord</a>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="col-md-6">
-					<div class="tournament-item mb-0 h-100 d-flex flex-column justify-content-between">
-						<div>
-							<div class="ti-notic">Content Creators</div>
-							<div class="ti-content">
-								<div class="ti-text w-100 p-4">
-									<h4>Streamers & Media Review Keys</h4>
-									<p class="text-white-50 mt-2">Are you a YouTuber, Twitch streamer, or gaming reviewer? We provide early media keys, preview builds, and promo resources for creator coverage!</p>
-									<ul class="mt-3 text-white">
-										<li><span class="text-warning">Media Kit:</span> Available in Press Room</li>
-										<li><span class="text-warning">Perks:</span> Early access keys & Discord Creator Role</li>
-										<li><span class="text-warning">Response Time:</span> Direct developer reply within 24h</li>
+					<div class="col-md-6">
+						<div class="tournament-item h-100 d-flex flex-column justify-content-between">
+							<div>
+								<div class="ti-notic">Content Creators</div>
+								<div class="p-4">
+									<h4>Streamers &amp; Media Review Keys</h4>
+									<p class="mt-2">Are you a YouTuber, Twitch streamer, or gaming reviewer? We provide early media keys, preview builds, and promo resources for creator coverage!</p>
+									<ul class="mt-3 list-unstyled">
+										<li class="mb-2"><strong class="text-warning">Media Kit:</strong> Available in Press Room</li>
+										<li class="mb-2"><strong class="text-warning">Perks:</strong> Early access keys &amp; Discord Creator Role</li>
+										<li><strong class="text-warning">Response Time:</strong> Direct developer reply within 24h</li>
 									</ul>
 								</div>
 							</div>
-						</div>
-						<div class="p-4 pt-0">
-							<a href="press.html" class="btn btn-outline-warning rounded-pill px-4 fw-bold">Visit Press Kit</a>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-	<!-- Beta Testing Section end -->
-
-
-	<!-- YouTuber & Video Highlights Section -->
-	<section class="review-section spad set-bg" data-setbg="img/review-bg.png">
-		<div class="container">
-			<div class="section-title">
-				<div class="cata new font-title">Featured Media</div>
-				<h2>Trailers & Gameplay Highlights</h2>
-			</div>
-			<div class="row g-4">
-				<div class="col-lg-4 col-md-6">
-					<div class="review-item h-100 bg-dark-subtle p-3 rounded-4">
-						<div class="ratio ratio-16x9 mb-3">
-							<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Game Preview" class="rounded-3" allowfullscreen></iframe>
-						</div>
-						<div class="review-text p-0">
-							<h5 class="text-white">Shadow Run: Retro Arcade - Official Gameplay Teaser</h5>
-							<p class="text-muted small mt-2">By Ekdant Studio Devs</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="review-item h-100 bg-dark-subtle p-3 rounded-4">
-						<div class="ratio ratio-16x9 mb-3">
-							<iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Game Preview" class="rounded-3" allowfullscreen></iframe>
-						</div>
-						<div class="review-text p-0">
-							<h5 class="text-white">HyperDrive Cosmic Drift - Physics & Lighting Reveal</h5>
-							<p class="text-muted small mt-2">By Ekdant Studio Devs</p>
-						</div>
-					</div>
-				</div>
-				<div class="col-lg-4 col-md-6">
-					<div class="review-item h-100 bg-dark-subtle p-3 rounded-4">
-						<div class="review-cover set-bg d-flex align-items-center justify-content-center" data-setbg="img/review/3.jpg">
-							<a href="press.html" class="btn btn-warning rounded-pill px-4 fw-bold text-dark">Press Kit & Key Request</a>
-						</div>
-						<div class="review-text mt-3 p-0">
-							<h5 class="text-white">Request Media Review Build</h5>
-							<p class="text-muted small mt-2">Need logos, high-res wallpapers, or early access testing keys for YouTube or Twitch coverage?</p>
+							<div class="p-4 pt-0">
+								<a href="press.html" class="aaa-btn-outline">Visit Press Kit</a>
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-	<!-- YouTuber Section end -->
+		</section>
 
+		<!-- Featured Media Section -->
+		<section class="review-section spad">
+			<div class="container">
+				<div class="section-title">
+					<div class="cata new">Featured Media</div>
+					<h2>Trailers &amp; Gameplay Highlights</h2>
+				</div>
+				<div class="row g-4">
+					<div class="col-lg-4 col-md-6">
+						<article class="studio-card h-100 p-3 d-flex flex-column">
+							<div class="ratio ratio-16x9 mb-3">
+								<button type="button" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Shadow Run Official Gameplay Teaser" aria-label="Play Shadow Run Official Gameplay Teaser">
+									<img src="img/recent-game/1.jpg" alt="Shadow Run Gameplay Teaser thumbnail" loading="lazy">
+									<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
+								</button>
+							</div>
+							<h5>Shadow Run: Retro Arcade - Official Gameplay Teaser</h5>
+							<p class="small mt-2 mb-0">By Ekdant Studio Devs</p>
+						</article>
+					</div>
+					<div class="col-lg-4 col-md-6">
+						<article class="studio-card h-100 p-3 d-flex flex-column">
+							<div class="ratio ratio-16x9 mb-3">
+								<button type="button" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="HyperDrive Cosmic Drift Physics Reveal" aria-label="Play HyperDrive Cosmic Drift Physics Reveal">
+									<img src="img/recent-game/2.jpg" alt="HyperDrive Physics Reveal thumbnail" loading="lazy">
+									<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
+								</button>
+							</div>
+							<h5>HyperDrive Cosmic Drift - Physics &amp; Lighting Reveal</h5>
+							<p class="small mt-2 mb-0">By Ekdant Studio Devs</p>
+						</article>
+					</div>
+					<div class="col-lg-4 col-md-12">
+						<article class="studio-card h-100 p-3 d-flex flex-column justify-content-between">
+							<div class="project-thumb-wrap mb-3">
+								<img src="img/review/3.jpg" alt="Ekdant Studio Press Kit and Review Builds" loading="lazy">
+							</div>
+							<div>
+								<h5>Request Media Review Build</h5>
+								<p class="small mt-2">Need logos, high-res wallpapers, or early access testing keys for YouTube or Twitch coverage?</p>
+								<a href="press.html" class="aaa-btn-primary mt-2">Press Kit &amp; Key Request</a>
+							</div>
+						</article>
+					</div>
+				</div>
+			</div>
+		</section>
+	</main>
 
-	<!-- Shared Footer Placeholder -->
 	<div id="footer-placeholder"></div>
 
-
-	<!--====== Javascripts & Jquery ======-->
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 	<script src="js/owl.carousel.min.js"></script>
-	<script src="js/jquery.marquee.min.js"></script>
-	<script src="js/main.js"></script>
+	<script src="js/main.js?v=3.0"></script>
 </body>
 </html>

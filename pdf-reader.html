@@ -1,101 +1,139 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Project Details | Ekdant Studio</title>
+	<title>Game Showcase | Ekdant Studio</title>
 	<meta charset="UTF-8">
+	<meta name="description" content="Explore upcoming Android and Steam games by Ekdant Studio. View features, screenshots, trailers, and store links.">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#07080b">
 	<meta name="color-scheme" content="dark light">
 	<meta name="darkreader-lock">
+	<link rel="canonical" href="https://ekdantstudio.github.io/game.html">
 	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
-	<link href="img/favicon.ico" rel="shortcut icon" />
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://ekdantstudio.github.io/game.html">
+	<meta property="og:title" content="Game Showcase | Ekdant Studio">
+	<meta property="og:description" content="Explore upcoming Android &amp; Steam games by Ekdant Studio.">
+	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
+
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:url" content="https://ekdantstudio.github.io/game.html">
+	<meta name="twitter:title" content="Game Showcase | Ekdant Studio">
+	<meta name="twitter:description" content="Explore upcoming Android and Steam games by Ekdant Studio. View features, screenshots, trailers, and store links.">
+	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+
+	<link href="img/favicon.ico" rel="shortcut icon">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-	<link rel="stylesheet" href="css/font-awesome.min.css" />
-	<link rel="stylesheet" href="css/animate.css" />
-	<link rel="stylesheet" href="css/style.css?v=1.3" />
+	<link rel="stylesheet" href="css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/style.css?v=3.0">
 </head>
 <body>
 	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
-	<!-- Cinematic Game Hero Banner -->
-	<section id="proj-hero-bg" class="page-info-section set-bg" data-setbg="" style="min-height: 550px; display: flex; align-items: center; position: relative;">
-		<div class="position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(180deg, rgba(7,8,9,0.3) 0%, rgba(7,8,9,0.9) 100%);"></div>
-		<div class="pi-content position-relative z-1 w-100">
+	<main id="main-content">
+		<section id="proj-hero-bg" class="page-info-section set-bg" data-setbg="img/page-top-bg/1.jpg" style="min-height: clamp(380px, 55vh, 520px);">
+			<div class="pi-content py-4">
+				<div class="container">
+					<div class="row align-items-center">
+						<div class="col-lg-8">
+							<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+								<span id="proj-badge" class="badge bg-warning text-dark px-3 py-2">GAME</span>
+								<span id="proj-status" class="badge bg-info text-dark px-3 py-2">COMING SOON</span>
+							</div>
+							<h1 id="proj-title" class="mb-3">Title</h1>
+							<p id="proj-tagline" class="lead mb-4" style="max-width: 700px;">Game tagline or high-level introduction will appear here.</p>
+							<div class="d-flex flex-wrap gap-3 align-items-center">
+								<a id="proj-play-link" href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" rel="noopener noreferrer" class="store-pill-btn px-4 py-2">
+									<i class="fa fa-android fs-5 text-success" aria-hidden="true"></i>
+									<span id="proj-play-text">Google Play</span>
+								</a>
+								<a id="proj-steam-link" href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer" class="store-pill-btn is-wishlist px-4 py-2 text-white" style="display: none;">
+									<i class="fa fa-steam fs-5 text-info" aria-hidden="true"></i>
+									<span id="proj-steam-text">Wishlist on Steam</span>
+								</a>
+								<a href="#media" class="aaa-btn-outline px-4 py-2">Watch Trailer</a>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="page-section spad">
 			<div class="container">
-				<div class="row align-items-center">
-					<div class="col-lg-8 text-white">
-						<span class="badge bg-danger mb-3 font-title" style="letter-spacing: 2px;">AAA PROJECT</span>
-						<h1 id="proj-title" class="display-3 fw-bold mb-3" style="font-family: var(--font-title); text-shadow: 0 4px 15px rgba(0,0,0,0.5);">Loading...</h1>
-						<div class="d-flex align-items-center gap-3 mb-4">
-							<span id="proj-rating" class="text-warning fs-5"></span>
-							<span class="text-white-50">|</span>
-							<span id="proj-downloads" class="text-white-50"></span>
+				<div class="row g-5">
+					<div class="col-lg-8">
+						<h2 class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Key Features &amp; Gameplay</h2>
+						<div id="proj-features" class="row g-3 mb-5"></div>
+
+						<h2 id="media" class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Trailer &amp; Teasers</h2>
+						<div class="glass-card p-3 mb-5">
+							<div class="ratio ratio-16x9 rounded-3 overflow-hidden">
+								<button type="button" id="proj-trailer-facade" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Gameplay Trailer" aria-label="Play Gameplay Trailer">
+									<img src="img/recent-game/1.jpg" alt="Gameplay Trailer preview" loading="lazy">
+									<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
+								</button>
+							</div>
 						</div>
-						<p id="proj-tagline" class="lead text-white-50 mb-4" style="max-width: 650px;"></p>
-						<div class="d-flex flex-wrap gap-3">
-							<a id="proj-play-link" href="#" target="_blank">
-								<img src="img/google-play-badge.png" alt="Download on Play Store" style="height: 50px;">
+
+						<h2 class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Screenshots</h2>
+						<div id="proj-screenshots" class="row g-3"></div>
+					</div>
+
+					<div class="col-lg-4">
+						<aside class="glass-card p-4">
+							<h3 class="h4 text-warning mb-4 text-center">Title Overview</h3>
+							<ul class="list-unstyled mb-4">
+								<li class="pb-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Developer:</span>
+									<strong>Ekdant Studio</strong>
+								</li>
+								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Platforms:</span>
+									<strong>Android &amp; PC</strong>
+								</li>
+								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Genre:</span>
+									<strong id="spec-genre">Action Arcade</strong>
+								</li>
+								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Build Status:</span>
+									<strong id="spec-version" class="text-warning">In Development</strong>
+								</li>
+								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Release Plan:</span>
+									<strong id="spec-target" class="text-info text-end">Google Play &amp; Steam</strong>
+								</li>
+								<li class="pt-3 d-flex justify-content-between gap-2">
+									<span class="text-secondary">Requirements:</span>
+									<strong id="spec-req" class="text-end">Android 9.0+</strong>
+								</li>
+							</ul>
+
+							<div class="spec-box mb-4">
+								<h4 class="h6 text-warning mb-2"><i class="fa fa-comments me-2" aria-hidden="true"></i>Join Closed Testing</h4>
+								<p class="small mb-0">Want to test early builds? Join our official Discord community for early APK testing invites and dev updates!</p>
+							</div>
+
+							<a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer" class="aaa-btn-primary w-100">
+								<i class="fa fa-comments" aria-hidden="true"></i>Join Discord Community
 							</a>
-						</div>
+						</aside>
 					</div>
 				</div>
 			</div>
-		</div>
-	</section>
-
-	<section class="page-section spad text-white">
-		<div class="container">
-			<div class="row g-5">
-				<div class="col-lg-8">
-					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">Gameplay & Features</h3>
-					<div id="proj-features" class="row">
-						<!-- Dynamic -->
-					</div>
-
-					<h3 class="mb-4 text-warning border-start border-warning border-3 ps-3">Screenshots & Trailers</h3>
-					<div class="glass-card p-3 mb-4">
-						<div class="ratio ratio-16x9 rounded-3 overflow-hidden">
-							<iframe id="proj-trailer" src="" title="Gameplay Trailer" allowfullscreen></iframe>
-						</div>
-					</div>
-
-					<div id="proj-screenshots" class="row g-3">
-						<!-- Dynamic -->
-					</div>
-				</div>
-
-				<div class="col-lg-4">
-					<div class="glass-card p-4">
-						<h4 class="text-warning mb-4 text-center">Tech Specs</h4>
-						<ul class="list-unstyled mb-4">
-							<li class="pb-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Publisher:</span><strong>Ekdant Studio</strong>
-							</li>
-							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Platform:</span><strong>Android</strong>
-							</li>
-							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Version:</span><strong id="spec-version"></strong>
-							</li>
-							<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between">
-								<span class="text-white-50">Size:</span><strong id="spec-size"></strong>
-							</li>
-							<li class="pt-3 d-flex justify-content-between">
-								<span class="text-white-50">Requirements:</span><strong id="spec-req"></strong>
-							</li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
+		</section>
+	</main>
 
 	<div id="footer-placeholder"></div>
+
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="js/owl.carousel.min.js"></script>
-	<script src="js/jquery.marquee.min.js"></script>
-	<script src="js/main.js?v=1.5"></script>
+	<script src="js/main.js?v=3.0"></script>
 </body>
 </html>
