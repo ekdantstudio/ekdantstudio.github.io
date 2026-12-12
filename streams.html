@@ -3,14 +3,13 @@
 <head>
 	<title>YouTube &amp; Streams | Ekdant Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Watch YouTube streams, gameplay videos, and reviews of Ekdant Studio Android apps and games. Media resources for content creators.">
+	<meta name="description" content="Watch YouTube streams, gameplay videos, and devlogs of Ekdant Studio Android apps and games. Media resources for content creators.">
 	<meta name="keywords" content="ekdant studio youtube, game streams, media key request, youtuber gameplay">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#07080b">
-	<meta name="color-scheme" content="dark light">
+	<meta name="theme-color" content="#0b0c10">
+	<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
 	<link rel="canonical" href="https://ekdantstudio.github.io/streams.html">
-	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
 
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://ekdantstudio.github.io/streams.html">
@@ -21,40 +20,85 @@
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:url" content="https://ekdantstudio.github.io/streams.html">
 	<meta name="twitter:title" content="YouTube &amp; Streams | Ekdant Studio">
-	<meta name="twitter:description" content="Watch YouTube streams, gameplay videos, and reviews of Ekdant Studio Android apps and games. Media resources for content creators.">
+	<meta name="twitter:description" content="Watch YouTube streams, gameplay videos, and devlogs of Ekdant Studio Android apps and games. Media resources for content creators.">
 	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
 
 	<link href="img/favicon.ico" rel="shortcut icon">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css?v=3.0">
+	<link rel="stylesheet" href="css/style.css?v=4.2">
 </head>
 <body>
 	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
 	<main id="main-content">
-		<section class="page-info-section set-bg" data-setbg="img/page-top-bg/3.jpg">
+		<section class="inner-editorial-hero set-bg" data-setbg="img/page-top-bg/3.jpg">
 			<div class="pi-content">
 				<div class="container">
-					<div class="row">
-						<div class="col-xl-7 col-lg-8">
+					<nav aria-label="Breadcrumb">
+						<ol class="studio-breadcrumb">
+							<li><a href="index.html">Studio</a></li>
+							<li aria-current="page">Streams &amp; Devlogs</li>
+						</ol>
+					</nav>
+					<div class="row align-items-end g-4">
+						<div class="col-lg-8">
+							<span class="editorial-eyebrow">Media &amp; Devlogs</span>
 							<h1>YouTube &amp; Streams</h1>
-							<p>Check out our developers' streams, creator review videos, and gameplay tutorials. We value content creators!</p>
+							<p>Developer devlogs, creator previews, and gameplay walkthroughs. Click any frame to load the YouTube player on demand.</p>
+						</div>
+						<div class="col-lg-4 d-flex justify-content-lg-end">
+							<a href="https://youtube.com/@theshowngaming" target="_blank" rel="noopener noreferrer" class="studio-btn-outline">
+								<i class="fa fa-youtube-play" aria-hidden="true"></i>
+								<span>Official YouTube</span>
+							</a>
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="page-section spad">
+		<section class="spad">
 			<div class="container">
-				<div class="row g-4">
+				<div class="mb-5">
+					<span class="editorial-eyebrow">Featured Devlog</span>
+					<article class="stream-spotlight">
+						<div class="row g-0 align-items-stretch">
+							<div class="col-lg-7">
+								<div class="ratio ratio-16x9 h-100">
+									<button type="button" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Ekdant Studio Devlog #1 — Behind the Scenes" aria-label="Play Ekdant Studio Devlog #1">
+										<img src="img/recent-game/5.jpg" alt="Ekdant Studio Devlog #1 thumbnail" loading="lazy">
+										<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
+									</button>
+								</div>
+							</div>
+							<div class="col-lg-5">
+								<div class="stream-spotlight-body">
+									<span class="editorial-eyebrow">Ekdant Studio Devs &bull; Official Devlog</span>
+									<h2 class="h3 mb-3">Devlog #1 — Physics, Frame Pacing &amp; UI Craft</h2>
+									<p class="mb-4">Follow our developers behind the scenes as we tune collision physics, synthwave lighting, and responsive 60FPS controls for mobile and PC.</p>
+									<div class="d-flex flex-wrap gap-2">
+										<a href="games.html" class="studio-btn-primary">Explore Games</a>
+										<a href="https://youtube.com/@theshowngaming" target="_blank" rel="noopener noreferrer" class="studio-btn-outline">Subscribe</a>
+									</div>
+								</div>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div class="row g-5">
 					<div class="col-lg-8">
-						<h2 class="h3 mb-4">Featured Gameplay &amp; Streams</h2>
+						<div class="section-header">
+							<div class="section-header-copy">
+								<span class="editorial-eyebrow">Video Archive</span>
+								<h2>Gameplay &amp; Creator Previews</h2>
+							</div>
+						</div>
 						<div class="row g-4">
 							<div class="col-md-6">
 								<article class="studio-card p-3 h-100 d-flex flex-column justify-content-between">
@@ -65,11 +109,11 @@
 												<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
 											</button>
 										</div>
-										<h3 class="h5">Shadow Run - Complete Walkthrough</h3>
-										<p class="small mt-2">Check out this detailed level-by-level guide showing how to unlock all futuristic ships and maximize points.</p>
+										<h3 class="h5 mb-2">Shadow Run &mdash; Complete Walkthrough</h3>
+										<p class="small mb-3">Level-by-level guide showing how to unlock futuristic ships and maximize run scores.</p>
 									</div>
-									<div class="mt-2 small text-secondary">
-										<i class="fa fa-user me-1" aria-hidden="true"></i> GameSpotter &bull; <i class="fa fa-eye mx-1" aria-hidden="true"></i> Gameplay Guide
+									<div class="small text-secondary pt-2" style="border-top: 1px solid var(--border-subtle);">
+										GameSpotter &bull; Gameplay Guide
 									</div>
 								</article>
 							</div>
@@ -82,11 +126,11 @@
 												<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
 											</button>
 										</div>
-										<h3 class="h5">HyperDrive: First Impressions &amp; Review</h3>
-										<p class="small mt-2">A deep-dive review of our Cosmic Drift simulator, reviewing gravity settings and spaceship upgrades.</p>
+										<h3 class="h5 mb-2">HyperDrive: First Impressions</h3>
+										<p class="small mb-3">A deep-dive preview of our Cosmic Drift simulator, exploring gravity tuning and ship upgrades.</p>
 									</div>
-									<div class="mt-2 small text-secondary">
-										<i class="fa fa-user me-1" aria-hidden="true"></i> RetroRacer &bull; <i class="fa fa-eye mx-1" aria-hidden="true"></i> Preview
+									<div class="small text-secondary pt-2" style="border-top: 1px solid var(--border-subtle);">
+										RetroRacer &bull; Preview
 									</div>
 								</article>
 							</div>
@@ -99,11 +143,11 @@
 												<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
 											</button>
 										</div>
-										<h3 class="h5">Productivity Setup with Ekdant Focus Timer</h3>
-										<p class="small mt-2">A walkthrough showing how to structure daily deep-work sprints using our offline Focus Timer.</p>
+										<h3 class="h5 mb-2">Productivity Setup with Focus Timer</h3>
+										<p class="small mb-3">Walkthrough showing how to structure daily deep-work sprints using our offline Focus Timer.</p>
 									</div>
-									<div class="mt-2 small text-secondary">
-										<i class="fa fa-user me-1" aria-hidden="true"></i> FocusMaster &bull; <i class="fa fa-eye mx-1" aria-hidden="true"></i> App Walkthrough
+									<div class="small text-secondary pt-2" style="border-top: 1px solid var(--border-subtle);">
+										FocusMaster &bull; App Walkthrough
 									</div>
 								</article>
 							</div>
@@ -111,16 +155,16 @@
 								<article class="studio-card p-3 h-100 d-flex flex-column justify-content-between">
 									<div>
 										<div class="ratio ratio-16x9 mb-3">
-											<button type="button" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Ekdant Studio Devlog #1" aria-label="Play Ekdant Studio Devlog #1">
-												<img src="img/recent-game/5.jpg" alt="Ekdant Studio Devlog thumbnail" loading="lazy">
+											<button type="button" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Ekdant Studio Behind the Scenes" aria-label="Play Ekdant Studio Behind the Scenes">
+												<img src="img/recent-game/6.jpg" alt="Ekdant Studio Behind the Scenes thumbnail" loading="lazy">
 												<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
 											</button>
 										</div>
-										<h3 class="h5">Ekdant Studio Devlog #1 - Behind the Scenes</h3>
-										<p class="small mt-2">Follow our devs behind the scenes as they tune collision physics and build responsive game UIs.</p>
+										<h3 class="h5 mb-2">Behind the Scenes &mdash; Studio Craft</h3>
+										<p class="small mb-3">A closer look at our asset pipeline, synthwave audio experiments, and closed-beta iterations.</p>
 									</div>
-									<div class="mt-2 small text-secondary">
-										<i class="fa fa-user me-1" aria-hidden="true"></i> Ekdant Studio Devs &bull; Official Devlog
+									<div class="small text-secondary pt-2" style="border-top: 1px solid var(--border-subtle);">
+										Ekdant Studio Devs &bull; Studio Reel
 									</div>
 								</article>
 							</div>
@@ -128,29 +172,34 @@
 					</div>
 
 					<div class="col-lg-4">
-						<aside class="glass-card p-4 mb-4">
-							<h3 class="h4 text-warning mb-3">Creator Key Requests</h3>
-							<p class="small">Are you an active streamer, mobile game reviewer, or tech creator? We would love to collaborate with you!</p>
-							<hr class="border-secondary border-opacity-25">
-							<h4 class="h6 text-warning mb-2">What we provide:</h4>
-							<ul class="small ps-3 mb-3">
-								<li class="mb-1">Early Access APKs / Google Play Testing access.</li>
-								<li class="mb-1">Free promo codes/keys for in-app purchases.</li>
-								<li class="mb-1">Cross-promotion on our social channels &amp; Discord.</li>
+						<aside class="studio-card p-4 mb-4">
+							<span class="editorial-eyebrow">Creator Program</span>
+							<h3 class="h4 mb-3">Creator Key Requests</h3>
+							<p class="small mb-3">Are you an active streamer, mobile game reviewer, or tech creator? We would love to collaborate.</p>
+							<ul class="dossier-spec-list mb-4">
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Access</span>
+									<strong class="dossier-spec-value">Early APKs &amp; Test Builds</strong>
+								</li>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Perks</span>
+									<strong class="dossier-spec-value">Promo Keys &amp; Shoutouts</strong>
+								</li>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Platforms</span>
+									<strong class="dossier-spec-value">YouTube / Twitch</strong>
+								</li>
 							</ul>
-							<h4 class="h6 text-warning mb-2">Requirements:</h4>
-							<ul class="small ps-3 mb-4">
-								<li class="mb-1">Active YouTube, Twitch, or TikTok channel.</li>
-								<li class="mb-1">Content focused on Android, gaming, or app reviews.</li>
-							</ul>
-							<a href="press.html" class="aaa-btn-primary w-100">Request Media Keys</a>
+							<a href="contact.html" class="studio-btn-primary w-100">Contact Studio</a>
 						</aside>
 
-						<aside class="glass-card p-4">
-							<h3 class="h4 text-warning mb-3">Subscribe to Our Channel</h3>
-							<p class="small">Get official updates, dev streams, and new app launch trailers directly from our studio.</p>
-							<a href="https://youtube.com/@theshowngaming" target="_blank" rel="noopener noreferrer" class="btn btn-danger w-100 rounded-pill fw-bold">
-								<i class="fa fa-youtube-play me-2" aria-hidden="true"></i>Official YouTube
+						<aside class="studio-card p-4">
+							<span class="editorial-eyebrow">Community</span>
+							<h3 class="h4 mb-2">Join Closed Testing</h3>
+							<p class="small mb-4">Follow live dev streams and share playtest feedback directly with the studio on Discord.</p>
+							<a href="https://discord.gg/EPZB73hFMj" target="_blank" rel="noopener noreferrer" class="studio-btn-outline w-100">
+								<i class="fa fa-comments" aria-hidden="true"></i>
+								<span>Join Beta Discord</span>
 							</a>
 						</aside>
 					</div>
@@ -163,6 +212,6 @@
 
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="js/main.js?v=3.0"></script>
+	<script src="js/main.js?v=4.2"></script>
 </body>
 </html>

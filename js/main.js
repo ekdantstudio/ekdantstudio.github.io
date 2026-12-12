@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Ekdant Studio — Main Engine (v3.0)
-   Handles dynamic root-path resolution, theme toggle, components, catalog,
+   Ekdant Studio — Main Engine (v4.1)
+   Handles dynamic root-path resolution, components, catalog,
    YouTube facades, and static-site forms.
    ========================================================================== */
 
@@ -10,7 +10,7 @@
 	if (window.studioEngineLoaded) return;
 	window.studioEngineLoaded = true;
 
-	const CACHE_V = '3.0.0';
+	const CACHE_V = '4.2.0';
 
 	/*------------------
 		Root Path Resolution
@@ -36,50 +36,6 @@
 	}
 
 	/*------------------
-		Theme Engine
-	--------------------*/
-	function getStoredTheme() {
-		try {
-			return localStorage.getItem('studio_theme') || 'dark';
-		} catch (e) {
-			return 'dark';
-		}
-	}
-
-	function updateThemeToggleButton(theme) {
-		const $btn = $('#theme-toggle-btn');
-		if (!$btn.length) return;
-		if (theme === 'light') {
-			$btn.find('.theme-icon-dark').hide();
-			$btn.find('.theme-icon-light').show();
-			$btn.attr('title', 'Switch to Dark Mode');
-			$btn.attr('aria-label', 'Switch to Dark Mode');
-		} else {
-			$btn.find('.theme-icon-light').hide();
-			$btn.find('.theme-icon-dark').show();
-			$btn.attr('title', 'Switch to Light Mode');
-			$btn.attr('aria-label', 'Switch to Light Mode');
-		}
-	}
-
-	function applyTheme(theme) {
-		document.documentElement.setAttribute('data-theme', theme);
-		try {
-			localStorage.setItem('studio_theme', theme);
-		} catch (e) { /* ignore storage errors */ }
-		updateThemeToggleButton(theme);
-	}
-
-	function initThemeToggle() {
-		applyTheme(getStoredTheme());
-		$(document).on('click', '#theme-toggle-btn', function (e) {
-			e.preventDefault();
-			const next = getStoredTheme() === 'dark' ? 'light' : 'dark';
-			applyTheme(next);
-		});
-	}
-
-	/*------------------
 		Visual & Media Engines
 	--------------------*/
 	function revealSite() {
@@ -91,7 +47,7 @@
 	}
 
 	function initScrollAnimations() {
-		const targets = document.querySelectorAll('.glass-card, .studio-card, .section-title');
+		const targets = document.querySelectorAll('.glass-card, .studio-card, .section-title, .section-header, .featured-spotlight, .craft-pillar, .game-showcase-row, .app-catalog-row');
 		if (!targets.length) return;
 		if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			targets.forEach(el => el.classList.add('reveal-active'));
@@ -189,7 +145,7 @@
 				statusEl.setAttribute('role', 'status');
 				form.appendChild(statusEl);
 			}
-			statusEl.innerHTML = `Ready to send! Your email client should open a pre-filled draft to <strong>support@ekdantstudio.com</strong>. If it did not open, <a href="${mailtoUrl}" class="alert-link">click here to send via email</a> or reach us on <a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer" class="alert-link">Discord</a>.`;
+			statusEl.innerHTML = `Ready to send! Your email client should open a pre-filled draft to <strong>support@ekdantstudio.com</strong>. If it did not open, <a href="${mailtoUrl}" class="alert-link">click here to send via email</a> or reach us on <a href="https://discord.gg/EPZB73hFMj" target="_blank" rel="noopener noreferrer" class="alert-link">Discord</a>.`;
 			window.location.href = mailtoUrl;
 		});
 	}
@@ -217,9 +173,7 @@
 				});
 				const path = window.location.pathname;
 				const pg = path.endsWith('/') ? 'index.html' : (path.split('/').pop() || 'index.html');
-				if (path.includes('/apps/')) {
-					$h.find('a[href$="apps.html"]').addClass('active');
-				} else {
+				if (!path.includes('/apps/')) {
 					$h.find(`a.nav-link[href$="${pg}"]`).addClass('active');
 				}
 			}
@@ -232,8 +186,6 @@
 				});
 				$('#copyright-year').text(new Date().getFullYear());
 			}
-
-			updateThemeToggleButton(getStoredTheme());
 		} catch (e) {
 			console.error('Component load failed', e);
 		}
@@ -262,33 +214,96 @@
 		</a>`;
 	}
 
-	function buildProjectCard(p) {
-		const statusClass = p.statusColor ? `bg-${p.statusColor}` : 'bg-warning';
-		const badgeLabel = p.badge || p.type;
+	function buildHomeGameShowcase(p, idx) {
+		const reverseClass = idx % 2 === 1 ? ' flex-lg-row-reverse' : '';
+		const numLabel = String(idx + 1).padStart(2, '0');
 		const steamBtn = buildSteamButton(p.steam);
 		return `
-		<div class="col-lg-6 col-md-6 project-item ${p.type}">
-			<article class="recent-game-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
-				<div>
-					<div class="project-thumb-wrap mb-3">
-						<img src="${resolveUrl(p.image)}" alt="${p.title} preview" loading="lazy">
-						<span class="cata-badge ${p.type}">${badgeLabel}</span>
-						<span class="badge ${statusClass} text-dark project-status-pill">${p.status || 'Coming Soon'}</span>
+		<article class="row g-4 g-lg-5 game-showcase-row${reverseClass}">
+			<div class="col-lg-7">
+				<a href="${resolveUrl(p.link)}" class="d-block game-showcase-media" aria-label="Explore ${p.title}">
+					<img src="${resolveUrl(p.image)}" alt="${p.title} artwork" loading="lazy">
+				</a>
+			</div>
+			<div class="col-lg-5">
+				<div class="game-showcase-body">
+					<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+						<span class="editorial-eyebrow mb-0">${numLabel} / ${p.badge || p.genre}</span>
+						<span class="project-status-tag">${p.status || 'Coming Soon'}</span>
 					</div>
-					<div class="px-1">
-						<h4 class="mb-2">${p.title}</h4>
-						<p class="small mb-0">${p.description}</p>
+					<h3 class="h2 mb-3">${p.title}</h3>
+					<p class="mb-0">${p.tagline || p.description}</p>
+					<div class="game-showcase-meta">
+						<span><strong>Genre:</strong> ${p.genre || 'Arcade'}</span>
+						<span><strong>Platforms:</strong> ${p.req || 'Android & PC'}</span>
 					</div>
-				</div>
-				<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3 border-top border-secondary border-opacity-25 px-1">
 					<div class="d-flex flex-wrap align-items-center gap-2">
+						<a href="${resolveUrl(p.link)}" class="studio-btn-primary">Explore Title</a>
 						<a href="${p.playstore}" target="_blank" rel="noopener noreferrer" class="store-pill-btn" title="View on Google Play Store">
-							<i class="fa fa-android text-success fs-6" aria-hidden="true"></i>
+							<i class="fa fa-android" aria-hidden="true"></i>
 							<span>Google Play</span>
 						</a>
 						${steamBtn}
 					</div>
-					<a href="${resolveUrl(p.link)}" class="aaa-btn-outline py-2 px-3">Overview</a>
+				</div>
+			</div>
+		</article>`;
+	}
+
+	function buildHomeAppRow(p) {
+		return `
+		<article class="app-catalog-row">
+			<div class="row g-4 align-items-center">
+				<div class="col-md-3 col-sm-4">
+					<a href="${resolveUrl(p.link)}" class="d-block app-catalog-thumb" aria-label="View ${p.title}">
+						<img src="${resolveUrl(p.image)}" alt="${p.title} preview" loading="lazy">
+					</a>
+				</div>
+				<div class="col-md-6 col-sm-8">
+					<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+						<span class="cata-badge app">${p.genre || 'Utility'}</span>
+						<span class="project-status-tag">${p.status || 'In Development'}</span>
+					</div>
+					<h3 class="h4 mb-2">${p.title}</h3>
+					<p class="small mb-0">${p.description}</p>
+				</div>
+				<div class="col-md-3 d-flex flex-wrap justify-content-md-end gap-2">
+					<a href="${p.playstore}" target="_blank" rel="noopener noreferrer" class="store-pill-btn" title="View on Google Play Store">
+						<i class="fa fa-android" aria-hidden="true"></i>
+						<span>Google Play</span>
+					</a>
+					<a href="${resolveUrl(p.link)}" class="studio-btn-outline py-2 px-3">Details</a>
+				</div>
+			</div>
+		</article>`;
+	}
+
+	function buildProjectCard(p) {
+		const badgeLabel = p.badge || p.type;
+		const steamBtn = buildSteamButton(p.steam);
+		return `
+		<div class="col-lg-6 col-md-6 project-item ${p.type}">
+			<article class="recent-game-item glass-card p-3 p-md-4 h-100 d-flex flex-column justify-content-between">
+				<div>
+					<div class="project-thumb-wrap mb-3">
+						<img src="${resolveUrl(p.image)}" alt="${p.title} preview" loading="lazy">
+					</div>
+					<div class="project-meta-row">
+						<span class="cata-badge ${p.type}">${badgeLabel}</span>
+						<span class="project-status-tag">${p.status || 'Coming Soon'}</span>
+					</div>
+					<h3 class="h4 mb-2">${p.title}</h3>
+					<p class="small mb-0">${p.description}</p>
+				</div>
+				<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-4 pt-3" style="border-top: 1px solid var(--border-subtle);">
+					<div class="d-flex flex-wrap align-items-center gap-2">
+						<a href="${p.playstore}" target="_blank" rel="noopener noreferrer" class="store-pill-btn" title="View on Google Play Store">
+							<i class="fa fa-android" aria-hidden="true"></i>
+							<span>Google Play</span>
+						</a>
+						${steamBtn}
+					</div>
+					<a href="${resolveUrl(p.link)}" class="studio-btn-outline py-2 px-3">Overview</a>
 				</div>
 			</article>
 		</div>`;
@@ -307,7 +322,7 @@
 			if (annRes && annRes.ok) {
 				const text = await annRes.text();
 				const announcements = [];
-				let discord = 'https://discord.gg/K7feFtvbF';
+				let discord = 'https://discord.gg/EPZB73hFMj';
 				let youtube = 'https://youtube.com/@theshowngaming';
 
 				text.split('\n').forEach(line => {
@@ -350,13 +365,24 @@
 					apps: $('#dynamic-apps-list')
 				};
 
+				let homeGameIdx = 0;
+				let catalogGameIdx = 0;
 				projects.forEach(p => {
-					const card = buildProjectCard(p);
-					if (cont.homeGames.length && p.featured && p.type === 'game') cont.homeGames.append(card);
-					if (cont.homeApps.length && p.featured && p.type === 'app') cont.homeApps.append(card);
-					if (cont.all.length) cont.all.append(card);
-					if (cont.games.length && p.type === 'game') cont.games.append(card);
-					if (cont.apps.length && p.type === 'app') cont.apps.append(card);
+					if (cont.homeGames.length && p.featured && p.type === 'game') {
+						cont.homeGames.append(buildHomeGameShowcase(p, homeGameIdx++));
+					}
+					if (cont.homeApps.length && p.featured && p.type === 'app') {
+						cont.homeApps.append(buildHomeAppRow(p));
+					}
+					if (cont.games.length && p.type === 'game') {
+						cont.games.append(buildHomeGameShowcase(p, catalogGameIdx++));
+					}
+					if (cont.apps.length && p.type === 'app') {
+						cont.apps.append(buildHomeAppRow(p));
+					}
+					if (cont.all.length) {
+						cont.all.append(buildProjectCard(p));
+					}
 				});
 
 				if (typeof window.applyProjectHashFilter === 'function') {
@@ -393,9 +419,6 @@
 
 		if (p.status) {
 			$('#proj-status').text(p.status.toUpperCase());
-			if (p.statusColor) {
-				$('#proj-status').removeClass('bg-info bg-warning bg-success').addClass('bg-' + p.statusColor);
-			}
 		}
 
 		if (p.image) {
@@ -451,11 +474,13 @@
 		if ($shots.length && p.screenshots) {
 			$shots.empty();
 			p.screenshots.forEach((s, i) => {
+				const colClass = i === 0 ? 'col-12' : 'col-md-6';
+				const frameClass = i === 0 ? 'screenshot-frame is-lead' : 'screenshot-frame';
 				$shots.append(`
-					<div class="col-sm-4">
-						<div class="glass-card p-2 text-center h-100">
-							<img src="${resolveUrl(s)}" alt="${p.title} screenshot ${i + 1}" loading="lazy" class="rounded-3 img-fluid">
-						</div>
+					<div class="${colClass}">
+						<figure class="${frameClass} mb-0">
+							<img src="${resolveUrl(s)}" alt="${p.title} screenshot ${i + 1}" loading="lazy">
+						</figure>
 					</div>`);
 			});
 		}
@@ -464,7 +489,7 @@
 	window.renderProjectNotFound = function (reqId) {
 		document.title = 'Project Not Found | Ekdant Studio';
 		$('#proj-badge').text('CATALOG');
-		$('#proj-status').removeClass('bg-info bg-warning bg-success').addClass('bg-secondary text-white').text('NOT FOUND');
+		$('#proj-status').text('NOT FOUND');
 		$('#proj-title').text('Project Not Found');
 		$('#proj-tagline').text(
 			reqId
@@ -473,17 +498,15 @@
 		);
 		$('#proj-play-link, #proj-steam-link, a[href="#media"]').hide();
 		$('#spec-genre, #spec-version, #spec-target, #spec-req').text('—');
-		$('#media').hide().next('.glass-card').hide();
-		$('#proj-screenshots').hide().prev('h2').hide();
+		$('#proj-media-section, #proj-screenshots-section').hide();
 		$('#proj-features').html(`
 			<div class="col-12">
 				<div class="spec-box">
 					<h3 class="h5 mb-2"><i class="fa fa-compass text-warning me-2" aria-hidden="true"></i>Explore Active Projects</h3>
 					<p class="small mb-3">Visit our catalog pages to view upcoming Android &amp; Steam games and utility apps.</p>
 					<div class="d-flex flex-wrap gap-2">
-						<a href="${resolveUrl('games.html')}" class="aaa-btn-primary">Browse Games</a>
-						<a href="${resolveUrl('apps.html')}" class="aaa-btn-outline">Browse Apps</a>
-						<a href="${resolveUrl('review.html')}" class="aaa-btn-outline">All Projects</a>
+						<a href="${resolveUrl('games.html')}" class="studio-btn-primary">Browse Games</a>
+						<a href="${resolveUrl('review.html')}" class="studio-btn-outline">All Projects</a>
 					</div>
 				</div>
 			</div>`);
@@ -493,7 +516,6 @@
 		Initialization
 	--------------------*/
 	$(document).ready(function () {
-		initThemeToggle();
 		initBackgrounds();
 		initHeroSlider();
 		initYouTubeFacades();

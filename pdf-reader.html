@@ -1,62 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Game Showcase | Ekdant Studio</title>
+	<title>PDF Reader &amp; Scanner | Ekdant Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Explore upcoming Android and Steam games by Ekdant Studio. View features, screenshots, trailers, and store links.">
+	<meta name="description" content="Explore PDF Reader & Scanner by Ekdant Studio. A lightweight, offline-first PDF viewer and document scanner for Android.">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#07080b">
-	<meta name="color-scheme" content="dark light">
+	<meta name="theme-color" content="#0b0c10">
+	<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
-	<link rel="canonical" href="https://ekdantstudio.github.io/game.html">
-	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
+	<link rel="canonical" href="https://ekdantstudio.github.io/pdf-reader.html">
 
 	<meta property="og:type" content="website">
-	<meta property="og:url" content="https://ekdantstudio.github.io/game.html">
-	<meta property="og:title" content="Game Showcase | Ekdant Studio">
-	<meta property="og:description" content="Explore upcoming Android &amp; Steam games by Ekdant Studio.">
-	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
+	<meta property="og:url" content="https://ekdantstudio.github.io/pdf-reader.html">
+	<meta property="og:title" content="PDF Reader &amp; Scanner | Ekdant Studio">
+	<meta property="og:description" content="A lightweight, lightning-fast PDF viewer and document scanner for on-the-go productivity.">
+	<meta property="og:image" content="https://ekdantstudio.github.io/img/features/2.jpg">
 
 	<meta name="twitter:card" content="summary_large_image">
-	<meta name="twitter:url" content="https://ekdantstudio.github.io/game.html">
-	<meta name="twitter:title" content="Game Showcase | Ekdant Studio">
-	<meta name="twitter:description" content="Explore upcoming Android and Steam games by Ekdant Studio. View features, screenshots, trailers, and store links.">
-	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
+	<meta name="twitter:url" content="https://ekdantstudio.github.io/pdf-reader.html">
+	<meta name="twitter:title" content="PDF Reader &amp; Scanner | Ekdant Studio">
+	<meta name="twitter:description" content="A lightweight, lightning-fast PDF viewer and document scanner for on-the-go productivity.">
+	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/features/2.jpg">
 
 	<link href="img/favicon.ico" rel="shortcut icon">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css?v=3.0">
+	<link rel="stylesheet" href="css/style.css?v=4.2">
 </head>
 <body>
 	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
 	<main id="main-content">
-		<section id="proj-hero-bg" class="page-info-section set-bg" data-setbg="img/page-top-bg/1.jpg" style="min-height: clamp(380px, 55vh, 520px);">
-			<div class="pi-content py-4">
+		<section id="proj-hero-bg" class="game-dossier-hero set-bg" data-setbg="img/features/2.jpg">
+			<div class="pi-content">
 				<div class="container">
-					<div class="row align-items-center">
+					<nav aria-label="Breadcrumb">
+						<ol class="studio-breadcrumb">
+							<li><a href="index.html">Studio</a></li>
+							<li><a href="review.html">Projects</a></li>
+							<li aria-current="page">PDF Reader</li>
+						</ol>
+					</nav>
+					<div class="row align-items-end g-4">
 						<div class="col-lg-8">
-							<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-								<span id="proj-badge" class="badge bg-warning text-dark px-3 py-2">GAME</span>
-								<span id="proj-status" class="badge bg-info text-dark px-3 py-2">COMING SOON</span>
+							<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+								<span id="proj-badge" class="cata-badge app">Utility App</span>
+								<span id="proj-status" class="project-status-tag">IN DEVELOPMENT</span>
 							</div>
-							<h1 id="proj-title" class="mb-3">Title</h1>
-							<p id="proj-tagline" class="lead mb-4" style="max-width: 700px;">Game tagline or high-level introduction will appear here.</p>
+							<h1 id="proj-title" class="indie-hero-title mb-3">PDF Reader &amp; Scanner</h1>
+							<p id="proj-tagline" class="indie-hero-lead mb-4">A lightweight, lightning-fast PDF viewer and document scanner for professional on-the-go productivity.</p>
 							<div class="d-flex flex-wrap gap-3 align-items-center">
-								<a id="proj-play-link" href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" rel="noopener noreferrer" class="store-pill-btn px-4 py-2">
-									<i class="fa fa-android fs-5 text-success" aria-hidden="true"></i>
+								<a id="proj-play-link" href="https://play.google.com/store/apps/developer?id=Ekdant+Studio" target="_blank" rel="noopener noreferrer" class="studio-btn-primary">
+									<i class="fa fa-android" aria-hidden="true"></i>
 									<span id="proj-play-text">Google Play</span>
 								</a>
-								<a id="proj-steam-link" href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer" class="store-pill-btn is-wishlist px-4 py-2 text-white" style="display: none;">
-									<i class="fa fa-steam fs-5 text-info" aria-hidden="true"></i>
+								<a id="proj-steam-link" href="https://store.steampowered.com" target="_blank" rel="noopener noreferrer" class="store-pill-btn is-wishlist" style="display: none;">
+									<i class="fa fa-steam" aria-hidden="true"></i>
 									<span id="proj-steam-text">Wishlist on Steam</span>
 								</a>
-								<a href="#media" class="aaa-btn-outline px-4 py-2">Watch Trailer</a>
+								<a href="#media" class="studio-btn-outline" style="color: #f3f2ee; border-color: rgba(255,255,255,0.3);">Watch Preview</a>
 							</div>
 						</div>
 					</div>
@@ -64,64 +70,71 @@
 			</div>
 		</section>
 
-		<section class="page-section spad">
+		<section class="spad">
 			<div class="container">
-				<div class="row g-5">
+				<div class="row g-5 align-items-start">
 					<div class="col-lg-8">
-						<h2 class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Key Features &amp; Gameplay</h2>
-						<div id="proj-features" class="row g-3 mb-5"></div>
+						<div class="mb-5">
+							<span class="editorial-eyebrow">Highlights</span>
+							<h2 class="h3 mb-4">Key Features &amp; Security</h2>
+							<div id="proj-features" class="row g-3"></div>
+						</div>
 
-						<h2 id="media" class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Trailer &amp; Teasers</h2>
-						<div class="glass-card p-3 mb-5">
-							<div class="ratio ratio-16x9 rounded-3 overflow-hidden">
-								<button type="button" id="proj-trailer-facade" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="Gameplay Trailer" aria-label="Play Gameplay Trailer">
-									<img src="img/recent-game/1.jpg" alt="Gameplay Trailer preview" loading="lazy">
-									<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
-								</button>
+						<div id="proj-media-section" class="mb-5">
+							<span class="editorial-eyebrow">Video</span>
+							<h2 id="media" class="h3 mb-4">App Walkthrough</h2>
+							<div class="studio-card p-3">
+								<div class="ratio ratio-16x9 rounded overflow-hidden">
+									<button type="button" id="proj-trailer-facade" class="yt-facade" data-yt-id="jNQXAC9IVRw" data-yt-title="PDF Reader Walkthrough" aria-label="Play PDF Reader Walkthrough">
+										<img src="img/features/2.jpg" alt="PDF Reader Walkthrough preview" loading="lazy">
+										<span class="yt-play-btn"><i class="fa fa-play" aria-hidden="true"></i></span>
+									</button>
+								</div>
 							</div>
 						</div>
 
-						<h2 class="h3 mb-4 text-warning border-start border-warning border-3 ps-3">Screenshots</h2>
-						<div id="proj-screenshots" class="row g-3"></div>
+						<div id="proj-screenshots-section">
+							<span class="editorial-eyebrow">Gallery</span>
+							<h2 class="h3 mb-4">Screenshots</h2>
+							<div id="proj-screenshots" class="row g-3"></div>
+						</div>
 					</div>
 
 					<div class="col-lg-4">
-						<aside class="glass-card p-4">
-							<h3 class="h4 text-warning mb-4 text-center">Title Overview</h3>
-							<ul class="list-unstyled mb-4">
-								<li class="pb-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Developer:</span>
-									<strong>Ekdant Studio</strong>
+						<aside class="studio-card p-4">
+							<span class="editorial-eyebrow">Specifications</span>
+							<h3 class="h4 mb-3">Title Dossier</h3>
+							<ul class="dossier-spec-list mb-4">
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Developer</span>
+									<strong class="dossier-spec-value">Ekdant Studio</strong>
 								</li>
-								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Platforms:</span>
-									<strong>Android &amp; PC</strong>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Genre</span>
+									<strong id="spec-genre" class="dossier-spec-value">Document Management</strong>
 								</li>
-								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Genre:</span>
-									<strong id="spec-genre">Action Arcade</strong>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Build Status</span>
+									<strong id="spec-version" class="dossier-spec-value" style="color: var(--accent-amber);">v1.0-Beta</strong>
 								</li>
-								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Build Status:</span>
-									<strong id="spec-version" class="text-warning">In Development</strong>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Release Plan</span>
+									<strong id="spec-target" class="dossier-spec-value">Google Play Release Soon</strong>
 								</li>
-								<li class="py-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Release Plan:</span>
-									<strong id="spec-target" class="text-info text-end">Google Play &amp; Steam</strong>
-								</li>
-								<li class="pt-3 d-flex justify-content-between gap-2">
-									<span class="text-secondary">Requirements:</span>
-									<strong id="spec-req" class="text-end">Android 9.0+</strong>
+								<li class="dossier-spec-row">
+									<span class="dossier-spec-label">Requirements</span>
+									<strong id="spec-req" class="dossier-spec-value">Android 8.0+</strong>
 								</li>
 							</ul>
 
 							<div class="spec-box mb-4">
-								<h4 class="h6 text-warning mb-2"><i class="fa fa-comments me-2" aria-hidden="true"></i>Join Closed Testing</h4>
-								<p class="small mb-0">Want to test early builds? Join our official Discord community for early APK testing invites and dev updates!</p>
+								<h4 class="h6 mb-2" style="color: var(--accent-amber);"><i class="fa fa-comments me-2" aria-hidden="true"></i>Join Closed Testing</h4>
+								<p class="small mb-0">Want to test early builds? Join our official Discord community for early APK testing invites and dev updates.</p>
 							</div>
 
-							<a href="https://discord.gg/K7feFtvbF" target="_blank" rel="noopener noreferrer" class="aaa-btn-primary w-100">
-								<i class="fa fa-comments" aria-hidden="true"></i>Join Discord Community
+							<a href="https://discord.gg/EPZB73hFMj" target="_blank" rel="noopener noreferrer" class="studio-btn-primary w-100">
+								<i class="fa fa-comments" aria-hidden="true"></i>
+								<span>Join Discord Community</span>
 							</a>
 						</aside>
 					</div>
@@ -134,6 +147,6 @@
 
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="js/main.js?v=3.0"></script>
+	<script src="js/main.js?v=4.2"></script>
 </body>
 </html>

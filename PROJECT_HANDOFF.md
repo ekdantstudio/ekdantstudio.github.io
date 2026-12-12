@@ -1,6 +1,6 @@
 # Ekdant Studio Website (`ekdantstudio.github.io`) — Project Handoff
 
-> **Last Updated**: 2026-12-11
+> **Last Updated**: 2026-12-12
 > **Mandatory Rule**: Read this entire document and the latest entry in `PROGRESS_LOG.md` at the start of every AI coding session before modifying any file.
 
 ---
@@ -13,11 +13,11 @@
 - **Live URL**: `https://ekdantstudio.github.io/`
 - **Hosting Platform**: GitHub Pages (static root deployment with `.nojekyll`, no build pipeline or backend server).
 - **Technology Stack**:
-  - HTML5, CSS3 (`css/style.css` v3.0, `css/legal.css` v3.0)
-  - Bootstrap 5.3.3 (via `cdn.jsdelivr.net`), Font Awesome 4.x (`css/font-awesome.min.css`), Owl Carousel (`js/owl.carousel.min.js`, `css/owl.carousel.css` on `index.html`), jQuery 3.2.1 (`js/jquery-3.2.1.min.js`)
-  - Google Fonts (`Inter` and `Orbitron`)
-  - Vanilla ES6+ / jQuery runtime engine (`js/main.js` v3.0.0)
-- **Design Direction**: Dark-first indie game studio aesthetic (`#07080b` obsidian base, `#ffb320` amber, `#00e5c3` cyan, `#ff2a5f` crimson) with scoped light-mode support (`data-theme="light"`), fluid `clamp()` typography, responsive mobile-first grids, and a separate high-readability documentation layout (`css/legal.css`) for `/apps/` legal pages.
+  - HTML5, CSS3 (`css/style.css` v4.0, `css/legal.css` v4.0)
+  - Bootstrap 5.3.3 (via `cdn.jsdelivr.net`), Font Awesome 4.x (`css/font-awesome.min.css`), jQuery 3.2.1 (`js/jquery-3.2.1.min.js`)
+  - Google Fonts (`Space Grotesk` and `Plus Jakarta Sans`)
+  - Vanilla ES6+ / jQuery runtime engine (`js/main.js` v4.0.0)
+- **Design Direction**: **B — Modern Indie Studio (Dark-Only)** (`#0b0c10` obsidian base, `#13151c` charcoal surface, `#191c25` elevated cards, `#f3f2ee` warm white / `#a8adb8` muted gray text, `#e89b2d` refined amber, `#7fa1c3` muted slate blue, `#7ea886` sage) with `Space Grotesk` + `Plus Jakarta Sans` typography, asymmetric editorial hero, subtle `prefers-reduced-motion`-safe reveals, and dark-only `css/legal.css` for `/apps/` legal pages.
 - **Project Goals**:
   1. Showcase upcoming Android (Google Play) and PC (Steam) titles cleanly across desktop, tablet, and mobile viewports.
   2. Maintain 100% intact legal/compliance URLs and verbatim legal text under `/apps/` for Google Play Console verification and AdMob `app-ads.txt`.
@@ -48,7 +48,7 @@
 ### JavaScript Architecture (`js/main.js` v3.0.0)
 - `resolveRootPrefix()` — Inspects `document.currentScript` / `script[src*="js/main.js"]` to compute the relative prefix (`""`, `"../"`, `"../../"`) dynamically for root and nested `/apps/` pages.
 - `resolveUrl(url)` — Prepends `rel` to local paths while leaving external/protocol/hash URLs untouched.
-- `initThemeToggle()`, `applyTheme(theme)`, `getStoredTheme()` — Persists `studio_theme` (`dark` | `light`) in `localStorage` and syncs `html[data-theme]`.
+- `initThemeToggle()`, `applyTheme(theme)`, `getStoredTheme()` — Removed in v4.1 (site uses a permanent dark visual theme).
 - `loadComponents()` — Fetches `components/header.html` and `components/footer.html` in parallel, rewrites relative `href`/`src` attributes via `resolveUrl()`, and sets active nav state.
 - `loadData()` — Fetches `announcements.txt` and `projects.json` in parallel; populates the announcement ticker, updates Discord/YouTube links, renders project cards (`buildProjectCard()`), calls `window.applyProjectHashFilter()` if defined, and invokes `window.renderProjectDetail(proj)` on detail pages.
 - `buildSteamButton(steamUrl)` & `isGenericSteamUrl(url)` — Shows "Steam: Coming Soon" when `steam` is generic `https://store.steampowered.com`, "Wishlist" for specific Steam URLs, or hides the button when `steam` is empty (`""`).
@@ -56,8 +56,8 @@
 - `initStudioForms()` — Handles `form[data-studio-form="contact"|"press"]` by opening a pre-filled `mailto:support@ekdantstudio.com` draft and rendering an accessible inline status message with Discord fallback.
 
 ### Shared Components & Data
-- `components/header.html` — Skip link, sticky navbar, social links (`rel="noopener noreferrer"` + `aria-label`), theme toggle button, and announcement ticker shell.
-- `components/footer.html` — Studio summary, Developer & Legal Hub link, Discord beta CTA, Press/Contact CTAs, footer nav, dynamic copyright year.
+- `components/header.html` — Skip link, sticky navbar (`Studio`, `Games`, `Streams`, `Contact`), social links (`rel="noopener noreferrer"` + `aria-label`), and announcement ticker shell.
+- `components/footer.html` — Studio summary, Developer & Legal Hub link, Discord/Google Play CTAs, footer nav (`Portfolio`, `Media & Dev`, `Compliance & Legal`), dynamic copyright year.
 - `projects.json` — Catalog of 4 active projects (`shadow-run`, `hyperdrive`, `focus-timer`, `pdf-reader`).
 - `announcements.txt` — Runtime `DISCORD_URL`, `YOUTUBE_URL`, and `ANNOUNCEMENT` ticker lines.
 
@@ -79,7 +79,7 @@
 
 ## 3. Current Implementation Status
 
-- `[x]` **New Design System & Light/Dark Theme**: Implemented in `css/style.css` (v3.0) with scoped dark scrims on hero/banner overlays and accessible `:focus-visible` rings.
+- `[x]` **Phase 2 Full-Site Editorial Redesign**: Extended the permanent dark Modern Indie Studio design system (`css/style.css`, `js/main.js` v4.2.0) across `games.html`, `game.html` (plus root legacy pages `shadow-run.html`, `hyperdrive.html`, `focus-timer.html`, `pdf-reader.html`), `review.html`, `streams.html`, `contact.html`, `press.html`, `apps.html`, and `404.html` while keeping `/apps/` untouched and `Apps`/`Press Kit` out of shared navigation.
 - `[x]` **Responsive Layouts**: Fluid `clamp()` headings/heroes, flexbox/grid layouts, zero horizontal overflow (`overflow-x: clip`), mobile-friendly touch targets.
 - `[x]` **Shared Component Loading & Dynamic Root-Path Resolution**: `resolveRootPrefix()` in `js/main.js` resolves `components/header.html`, `components/footer.html`, `projects.json`, and `announcements.txt` from root, `/apps/`, and `/apps/<id>/`.
 - `[x]` **Game & App Rendering**: Semantic `<img loading="lazy">` cards, local Google Play pill buttons, Steam Coming Soon/Wishlist logic, and `review.html` hash/tab filtering synchronized with `loadData()`.
@@ -148,9 +148,9 @@
 ## 8. Current Git State
 
 - **Current Branch**: `main`
-- **Latest Commit**: `196cfa0` (`Update privacy-policy.html`)
-- **Working Tree**: Uncommitted changes (`30` modified files, `4` untracked files: `.nojekyll`, `css/legal.css`, `PROJECT_HANDOFF.md`, `PROGRESS_LOG.md`).
-- **Push / Deployment Status**: **NOT committed, NOT pushed, and NOT yet production-ready** until live browser, responsive, Lighthouse, and owner legal reviews are completed.
+- **Latest Commit**: `db62e14` (`v2`)
+- **Working Tree**: Uncommitted Phase 2 (v4.2) redesign changes across `css/style.css`, `js/main.js`, `components/header.html`, `components/footer.html`, `index.html`, `games.html`, `game.html`, `shadow-run.html`, `hyperdrive.html`, `focus-timer.html`, `pdf-reader.html`, `review.html`, `streams.html`, `contact.html`, `press.html`, `apps.html`, and `404.html` (plus prior v4.1 `<head>` updates). `/apps/` was not modified in Phase 2.
+- **Push / Deployment Status**: **NOT committed, NOT pushed, and NOT yet browser-verified** pending Chrome remote debugging / XAMPP visual inspection across mobile (`320px–430px`) and desktop (`1440px+`) viewports.
 
 ---
 

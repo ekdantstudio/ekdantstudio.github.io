@@ -1,5 +1,124 @@
 # Development Progress Log
 
+## Session: 2026-12-12 (Phase 2: Complete Website Redesign — v4.2)
+
+### Objective
+Extend the approved **Modern Indie Studio — Minimal, Elegant, Artistic** permanent dark design system from `index.html` across all remaining public-facing HTML pages while strictly excluding `/apps/` and keeping `Apps` and `Press Kit` links out of shared navigation.
+
+### Pages Redesigned & Files Modified
+- **Design System & Engine**:
+  - `css/style.css`: Added Phase 2 editorial components (`.inner-editorial-hero`, `.game-dossier-hero`, `.dossier-spec-list` / `.dossier-spec-row`, `.screenshot-frame` / `.is-lead`, `.editorial-form-label`, `.stream-spotlight`, `.review-quote-card`, `.error-canvas` / `.error-panel`).
+  - `js/main.js` (`CACHE_V = '4.2.0'`): Updated `#dynamic-games-list` on `games.html` to render alternating `7/5` and `5/7` artwork-led game showcases (`buildHomeGameShowcase`), updated `#dynamic-apps-list` on `apps.html` to render `.app-catalog-row`, refined `buildProjectCard()` dividers/buttons, and updated `renderProjectDetail()` / `renderProjectNotFound()` for the `1+2` asymmetric screenshot gallery and dossier layout.
+- **Public Pages**:
+  - `games.html`: Editorial hero, alternating artwork-led game showcases (`#dynamic-games-list`), and Closed Beta Discord band.
+  - `game.html` + synced root legacy title pages (`shadow-run.html`, `hyperdrive.html`, `focus-timer.html`, `pdf-reader.html`): Immersive `.game-dossier-hero`, 8/4 editorial split with Highlights, `16:9` YouTube trailer facade, asymmetric `1+2` Screenshots gallery, and Specifications dossier sidebar.
+  - `review.html`: Editorial hero, preserved `.project-tabs` (`All Projects`, `Games`, `Apps`) with `role="tab"`, `aria-selected`, ArrowLeft/ArrowRight keyboard nav, and `#games`/`#apps` hash filtering, plus a Closed Beta Playtester Feedback section.
+  - `streams.html`: Featured Devlog spotlight (`.stream-spotlight` 7/5 split), 4-item Video Archive using `16:9` `.yt-facade` embeds, and Creator Program / Discord sidebar linking to `contact.html`.
+  - `contact.html`: 5/7 split with hairline-separated Direct Channels and accessible Inquiry Form with visible `.editorial-form-label`s and preserved `mailto:` + status feedback.
+  - `press.html`: Aligned with `.inner-editorial-hero`, `.dossier-spec-list` Fact Sheet, PNG logo download, and `form[data-studio-form="press"]` (URL and functionality preserved; no nav links added).
+  - `apps.html`: Aligned with `.inner-editorial-hero` and `.app-catalog-list` (URL and `apps/index.html` link preserved; no nav links added).
+  - `404.html`: Branded obsidian `.error-canvas` + `.error-panel` with root-relative `/...` navigation links.
+- **Untouched**: All files inside `/apps/` (not opened, edited, renamed, moved, deleted, or reformatted).
+
+### Verification
+- **Static Validation (`verify_phase2.py`)**: Passed — 13 public pages checked, 4 `projects.json` entries validated, 0 broken local paths/assets, 0 `apps.html`/`press.html`/`Press Kit` leaks in shared header/footer/JS/public pages.
+- **External Skill Validator (`validate_site.py`)**: Blocked in sandbox with `[Errno 13] Permission denied` reading external skill directory.
+- **XAMPP Browser Verification (`http://127.0.0.1/`)**: Not completed in-session because Chrome remote debugging was unavailable (`DevToolsActivePort` missing at `C:\Users\Singh\AppData\Local\Google\Chrome\User Data\DevToolsActivePort`).
+
+### Git Status
+- Branch `main` at commit `db62e14`; uncommitted local changes only (not committed, not pushed, not deployed).
+
+---
+
+## Session: 2026-12-12 (Remove Apps & Press Kit Navigation Links — v4.2)
+
+### Objective
+Remove visible Apps and Press Kit navigation and promotional links across the main Ekdant Studio website while strictly preserving `/apps/`, `press.html`, `apps.html`, `projects.json`, public URLs, and legal/compliance files.
+
+### Changes Implemented
+- **`components/header.html`**: Removed `Apps` (`apps.html`) and `Press Kit` (`press.html`) from the shared desktop/mobile navbar (`Studio`, `Games`, `Streams`, `Contact` retained).
+- **`components/footer.html`**: Removed `Utility Apps` (`apps.html`) from `Portfolio` and `Press Kit` (`press.html`) from `Media & Dev` (retained `Compliance & Legal` links including `apps/index.html` and privacy/AdMob compliance links).
+- **`games.html`**: Removed the `Request Press Key` (`press.html`) promotional button from the Early Access band.
+- **`streams.html`**: Replaced the `Request Media Keys` (`press.html`) CTA in the Creator Key Requests sidebar card with `Contact Studio` (`contact.html`).
+- **`js/main.js`**: Removed the `Browse Apps` (`apps.html`) fallback button in `renderProjectDetail()` and the unused `apps.html` active-nav check.
+
+### Verification
+- `git grep -n -i -E "apps\.html|press\.html|press kit|presskit" -- "*.html" "*.js" ":!apps/**" ":!apps.html" ":!press.html"`: Returned 0 matches across all public-facing HTML and JS files.
+- `validate_site.py`: Passed with `0` structural/asset errors (only expected launch placeholder warnings for `jNQXAC9IVRw` and generic store URLs).
+- `/apps/` directory: Zero files opened for editing or modified in this session.
+
+---
+
+## Session: 2026-12-12 (Homepage Dark-Only Refinement — v4.1)
+
+### Objective
+Refine the Modern Indie Studio homepage (`index.html`, `css/style.css`, `js/main.js`, `components/header.html`) to enforce a permanent dark visual theme, restore hero artwork visibility, convert bright sections to layered dark charcoal, and remove Apps/Press Kit promotional sections from the homepage while keeping all public URLs and legal documents intact.
+
+### Changes Implemented
+- **Permanent Dark Theme**:
+  - Removed `#theme-toggle-btn` from `components/header.html` (kept all navigation links intact).
+  - Removed `getStoredTheme()`, `updateThemeToggleButton()`, `applyTheme()`, `initThemeToggle()`, and `studio_theme` `localStorage` logic from `js/main.js`.
+  - Removed `html[data-theme="light"]` overrides and `.header-theme-toggle` rules from `css/style.css` and `css/legal.css`.
+  - Updated `<meta name="color-scheme" content="dark">` and removed the inline `studio_theme` `<script>` from `<head>` across all 25 HTML pages (legal `<body>` markup verified 100% byte-identical).
+- **Hero Artwork Visibility (`css/style.css`)**:
+  - Replaced double-stacked heavy black scrims in `.indie-hero::before` with a balanced directional/radial scrim so `img/recent-game/3.jpg` is clearly recognizable while keeping text and CTAs legible.
+  - Added subtle translucent backdrop to `.indie-hero-note` and tuned mobile framing (`background-position: 72% 22%` at `max-width: 767.98px`).
+- **Homepage Composition & Dark Surfaces (`index.html`, `css/style.css`)**:
+  - Removed the Utility Apps promotional section (`#dynamic-home-apps`) and Press Kit promotional CTAs/copy from `index.html` (preserving `apps.html`, `apps/index.html`, `press.html`, and all legal URLs).
+  - Converted `.editorial-contrast-band` from warm off-white (`#f4f1ea`) to layered dark charcoal (`#13151c` section, `#191c25` `.craft-pillar` cards, subtle `rgba(255,255,255,0.09)` borders).
+  - Fixed `.ratio > .yt-facade { position: absolute; inset: 0; }` in `css/style.css` so YouTube teaser thumbnails fit cleanly inside their `16:9` frames without overlapping card titles.
+
+### Verification
+- `validate_site.py`: Passed with `0` structural/asset errors (only expected launch placeholder warnings for `jNQXAC9IVRw` and generic store URLs).
+- `git diff` body check: Verified all 10 `/apps/*/` legal HTML `<body>` sections, `.md` files, and `app-ads.txt` files are completely untouched.
+- **XAMPP Visual Verification (`http://127.0.0.1/index.html`)**:
+  - Desktop (`1440×900`): `scrollWidth <= innerWidth` (0 overflow), `themeBtn: false`, `homeApps: false`, `homeGamesCount: 2`, dark background `rgb(11, 12, 16)`.
+  - Mobile (`390×844` with `mobile: true`): `scrollWidth: 390`, `innerWidth: 390` (0 overflow), hero artwork and stacked sections verified.
+  - Screenshots saved in conversation artifacts and presented for owner approval.
+
+---
+
+## Session: 2026-12-12 (Modern Indie Studio Visual Redesign — v4.0)
+
+### Objective
+Revise the homepage (`index.html`, `css/style.css`, `js/main.js`) to embody **Design Direction B — Modern Indie Studio (Minimal, Elegant, Artistic)** and visually verify via XAMPP before proceeding to remaining pages.
+
+### Homepage Redesign Changes
+- **Artwork-Led Editorial Hero (`index.html`, `css/style.css`)**: Replaced the two-column corporate hero, close-up character crop (`img/slider-1.jpg`), and 4-column SaaS stats bar with a full-bleed atmospheric backdrop (`img/recent-game/3.jpg`), directional editorial scrim, lower-third anchored studio intro, and a restrained `Now in Closed Beta` dossier callout.
+- **Games as Visual Centerpiece (`js/main.js`)**: Added `buildHomeGameShowcase(p, idx)` so `#dynamic-home-games` renders alternating `7/5` and `5/7` asymmetric artwork-led game showcases instead of repetitive cards.
+- **Curated Utility Apps Collection (`js/main.js`)**: Added `buildHomeAppRow(p)` so `#dynamic-home-apps` renders a minimal horizontal catalog list rather than a product dashboard.
+- **Studio Introduction**: Warm off-white (`#f4f1ea`) editorial split with three quiet craft pillars.
+- **Mobile Flex Overflow Fix (`css/style.css`)**: Added `min-width: 0` on `.news-ticker` and `max-width: 100%` on `.latest-news-section`.
+
+### Visual Verification via XAMPP (`http://127.0.0.1/index.html`)
+- Captured headless Chrome screenshots (`desktop.png` at `1440×900`, `desktop_full.png` at `1440×3400`, `mobile_520.png` at `520×844`).
+- Note: On Windows, Chrome `--headless=new` enforces a ~500px minimum OS window width, so `--window-size=390,844` cropped the 500px layout at 390px; at `520×844` (mobile breakpoint), the header, ticker, hero, and sections fit cleanly with zero horizontal overflow. True `320px–390px` mobile device/DevTools emulation remains to be confirmed by the owner.
+- **Status**: Awaiting owner approval of the revised homepage before redesigning remaining pages.
+
+### Design Decisions & Architecture
+- **Color System (`css/style.css` v4.0, `css/legal.css` v4.0)**: Replaced neon cyan/crimson/amber gaming template accents with obsidian (`#0b0c10`), charcoal (`#13151c`), warm off-white (`#f4f1ea` / `#f6f4ef`), refined Ekdant amber (`#e89b2d` / `#b86b09`), muted slate blue (`#7fa1c3`), and sage (`#7ea886`).
+- **Typography**: Switched from `Orbitron` + `Inter` to `Space Grotesk` (display) + `Plus Jakarta Sans` (body) + monospace eyebrows/metadata.
+- **Homepage (`index.html`)**: Removed Owl Carousel (`css/owl.carousel.css` / `js/owl.carousel.min.js`) and replaced it with an asymmetric editorial hero, studio metrics strip, featured game spotlight (`Shadow Run: Retro Arcade`), dynamic games & apps portfolios, a warm off-white Studio Philosophy contrast band, `yt-facade` video highlights, and Discord/Creator community callouts.
+- **Components & Pages**: Introduced `.studio-breadcrumb`, `.section-header`, `.editorial-eyebrow`, `.featured-spotlight`, `.craft-pillar`, and refined `.studio-card` / `.project-thumb-wrap` cards in `js/main.js` (`CACHE_V = '4.0.0'`).
+
+### Files Modified (20 files)
+- **Design System & Engine**: `css/style.css`, `css/legal.css`, `js/main.js`, `components/header.html`, `components/footer.html`
+- **Public Pages**: `index.html`, `games.html`, `apps.html`, `game.html`, `review.html`, `press.html`, `streams.html`, `contact.html`, `404.html`, `apps/index.html`, `apps/zenwave/index.html`
+- **Synced Legacy Pages**: `shadow-run.html`, `hyperdrive.html`, `focus-timer.html`, `pdf-reader.html`
+- **Untouched**: All 10 `/apps/` legal HTML files (`apps/abc-app/*`, `apps/fruitopia/*`, `apps/mystudio-app/*`, `apps/pdf-reader/*`), all `.md` files, and all `app-ads.txt` files (verified via `git diff`).
+
+### Tests Executed
+- `verify_redesign.py`: 0 broken local links/assets across all 27 page HTML files, `projects.json` (4 entries), and `sitemap.xml` (24 URLs).
+- `git diff --name-only apps/abc-app apps/fruitopia apps/mystudio-app apps/pdf-reader app-ads.txt`: empty (100% preserved).
+
+### Tests Not Executed (Environment Limitations)
+- **Live Browser & XAMPP Visual Verification**: Browser subagent could not connect to Chrome (`DevToolsActivePort` missing / remote debugging not enabled), and `validate_site.py` hit `[Errno 13] Permission denied` in sandbox. Desktop and mobile viewport checks (`320px`, `375px`, `390px`, `430px`, tablet, desktop) via `http://127.0.0.1/index.html` remain pending.
+
+### Git Status
+- Branch `main` at commit `db62e14` (`v2`); 20 modified files, uncommitted, not pushed.
+
+---
+
 ## Session: 2026-12-11 (Production Readiness Audit & Fix Session)
 
 ### Objective

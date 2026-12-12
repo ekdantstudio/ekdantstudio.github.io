@@ -1,63 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>Apps &amp; Games | Ekdant Studio</title>
+	<title>Reviews &amp; Project Directory | Ekdant Studio</title>
 	<meta charset="UTF-8">
-	<meta name="description" content="Explore Android Apps and Games by Ekdant Studio. View features, download links on the Google Play Store, and join our beta testing channels.">
+	<meta name="description" content="Explore Android Apps and Games by Ekdant Studio. Filter the full catalog, read closed-beta playtester feedback, and join our testing channels.">
 	<meta name="keywords" content="ekdant studio apps, android games, android utilities, play store downloads, app reviews">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta name="theme-color" content="#07080b">
-	<meta name="color-scheme" content="dark light">
+	<meta name="theme-color" content="#0b0c10">
+	<meta name="color-scheme" content="dark">
 	<meta name="darkreader-lock">
 	<link rel="canonical" href="https://ekdantstudio.github.io/review.html">
-	<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('studio_theme') || 'dark');</script>
 
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://ekdantstudio.github.io/review.html">
-	<meta property="og:title" content="Apps &amp; Games | Ekdant Studio">
+	<meta property="og:title" content="Reviews &amp; Project Directory | Ekdant Studio">
 	<meta property="og:description" content="Explore Android Apps and Games by Ekdant Studio.">
 	<meta property="og:image" content="https://ekdantstudio.github.io/img/logo.png">
 
 	<meta name="twitter:card" content="summary_large_image">
 	<meta name="twitter:url" content="https://ekdantstudio.github.io/review.html">
-	<meta name="twitter:title" content="Apps &amp; Games | Ekdant Studio">
+	<meta name="twitter:title" content="Reviews &amp; Project Directory | Ekdant Studio">
 	<meta name="twitter:description" content="Explore Android Apps and Games by Ekdant Studio. View features, download links on the Google Play Store, and join our beta testing channels.">
 	<meta name="twitter:image" content="https://ekdantstudio.github.io/img/logo.png">
 
 	<link href="img/favicon.ico" rel="shortcut icon">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap" rel="stylesheet">
+	<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 	<link rel="stylesheet" href="css/font-awesome.min.css">
-	<link rel="stylesheet" href="css/style.css?v=3.0">
+	<link rel="stylesheet" href="css/style.css?v=4.2">
 </head>
 <body>
 	<div id="preloder"><div class="loader"></div></div>
 	<div id="header-placeholder"></div>
 
 	<main id="main-content">
-		<section class="page-info-section set-bg" data-setbg="img/page-top-bg/3.jpg">
+		<section class="inner-editorial-hero set-bg" data-setbg="img/page-top-bg/3.jpg">
 			<div class="pi-content">
 				<div class="container">
-					<div class="row">
-						<div class="col-xl-7 col-lg-8">
-							<h1>All Apps &amp; Games</h1>
-							<p>Discover our range of mobile games and high-utility Android apps built with performance, accessibility, and privacy in mind.</p>
+					<nav aria-label="Breadcrumb">
+						<ol class="studio-breadcrumb">
+							<li><a href="index.html">Studio</a></li>
+							<li aria-current="page">All Projects &amp; Reviews</li>
+						</ol>
+					</nav>
+					<div class="row align-items-end g-4">
+						<div class="col-lg-8">
+							<span class="editorial-eyebrow">Catalog &amp; Feedback</span>
+							<h1>Studio Directory &amp; Player Notes</h1>
+							<p>Filter our complete slate of mobile games and privacy-first Android utilities, or read notes from our closed-beta playtesters.</p>
 						</div>
 					</div>
 				</div>
 			</div>
 		</section>
 
-		<section class="page-section spad">
+		<section class="spad">
 			<div class="container">
-				<div class="project-tabs" role="tablist" aria-label="Filter projects by category">
-					<button type="button" role="tab" aria-selected="true" class="project-tab-btn active" data-filter="all" onclick="filterProjects('all', event)">All Projects</button>
-					<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="game" onclick="filterProjects('game', event)">Games</button>
-					<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="app" onclick="filterProjects('app', event)">Apps</button>
+				<div class="section-header">
+					<div class="section-header-copy">
+						<span class="editorial-eyebrow">Browse by Category</span>
+						<h2>All Studio Releases</h2>
+						<p>Use the tabs or Left/Right arrow keys to filter between games and utility apps.</p>
+					</div>
+					<div class="project-tabs mb-0" role="tablist" aria-label="Filter projects by category">
+						<button type="button" role="tab" aria-selected="true" class="project-tab-btn active" data-filter="all" onclick="filterProjects('all', event)">All Projects</button>
+						<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="game" onclick="filterProjects('game', event)">Games</button>
+						<button type="button" role="tab" aria-selected="false" class="project-tab-btn" data-filter="app" onclick="filterProjects('app', event)">Apps</button>
+					</div>
 				</div>
+
 				<div id="dynamic-project-list" class="row g-4"></div>
+			</div>
+		</section>
+
+		<section class="spad surface-band">
+			<div class="container">
+				<div class="section-header">
+					<div class="section-header-copy">
+						<span class="editorial-eyebrow">Closed Beta Impressions</span>
+						<h2>Playtester Feedback</h2>
+						<p>Early observations shared by Discord testers during pre-release APK and PC build rounds.</p>
+					</div>
+					<a href="https://discord.gg/EPZB73hFMj" target="_blank" rel="noopener noreferrer" class="studio-btn-outline">
+						<i class="fa fa-comments" aria-hidden="true"></i>
+						<span>Join Playtesting</span>
+					</a>
+				</div>
+
+				<div class="row g-4">
+					<div class="col-lg-4 col-md-6">
+						<article class="review-quote-card">
+							<div>
+								<span class="editorial-eyebrow">Shadow Run &bull; Beta v0.9</span>
+								<p class="mb-0">&ldquo;Touch dash responsiveness holds steady at 60FPS even when obstacle density ramps up in later sectors.&rdquo;</p>
+							</div>
+							<div class="review-quote-meta">
+								<span>Closed Beta Tester</span>
+								<span>Android 13</span>
+							</div>
+						</article>
+					</div>
+					<div class="col-lg-4 col-md-6">
+						<article class="review-quote-card">
+							<div>
+								<span class="editorial-eyebrow">HyperDrive &bull; Alpha v0.5</span>
+								<p class="mb-0">&ldquo;Orbital drift momentum rewards clean throttle Feathering—catching a gravity sling feels earned.&rdquo;</p>
+							</div>
+							<div class="review-quote-meta">
+								<span>Discord Playtester</span>
+								<span>Windows 11 / Controller</span>
+							</div>
+						</article>
+					</div>
+					<div class="col-lg-4 col-md-12">
+						<article class="review-quote-card">
+							<div>
+								<span class="editorial-eyebrow">Focus Timer &amp; PDF Reader</span>
+								<p class="mb-0">&ldquo;Zero account prompts, instant launch, and everything stays local on the device without background bloat.&rdquo;</p>
+							</div>
+							<div class="review-quote-meta">
+								<span>Early Access Reviewer</span>
+								<span>Android Utility</span>
+							</div>
+						</article>
+					</div>
+				</div>
 			</div>
 		</section>
 	</main>
@@ -66,7 +135,7 @@
 
 	<script src="js/jquery-3.2.1.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-	<script src="js/main.js?v=3.0"></script>
+	<script src="js/main.js?v=4.2"></script>
 	<script>
 		function filterProjects(category, triggerEvent) {
 			const buttons = document.querySelectorAll('.project-tab-btn');

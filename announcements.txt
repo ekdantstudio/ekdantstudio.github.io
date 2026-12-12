@@ -2,7 +2,7 @@
 # Customize these URLs to update them globally across the entire website at runtime.
 PLAYSTORE_URL=https://play.google.com/store/apps/developer?id=Ekdant+Studio
 #DISCORD_URL=https://discord.gg/your-discord-link
-DISCORD_URL=https://discord.gg/K7feFtvbF
+DISCORD_URL=https://discord.gg/EPZB73hFMj
 
 #YOUTUBE_URL=https://youtube.com/@ekdantstudio
 YOUTUBE_URL=https://youtube.com/@theshowngaming?si=mQor9I457i2pTWou
